@@ -1,0 +1,18 @@
+{"say": [{"to": "みんな", "text": "夏は実った畑を毎日刈るぞ。おれは体がまだ動く。みんなも刈り手に出てくれ。ヤギは草より多いから、肉にして減らそう。"}],
+ "year": {
+  "夏": {"job": {"activity": "畑仕事", "place": "camp", "with": [], "why": "実った畑は夏のうちに刈らないと落ちる。毎日刈るのが一番大事だから"}, "family": {"キオ132": {"activity": "畑仕事", "place": "camp", "why": "夏は刈り手が多いほど落ちる分が減るから、家の二人で毎日刈る"}}, "pick": 0, "plant": 0, "harvest": 60, "eat_goat": 20},
+  "秋": {"job": {"activity": "畑仕事", "place": "camp", "with": [], "why": "秋にまいた畑は草取りで実りが増え、次の夏にたくさん刈れるから"}, "family": {"キオ132": {"activity": "畑仕事", "place": "camp", "why": "草取りで次の夏の実りを増やすため"}}, "pick": 0, "plant": 0, "harvest": 0, "eat_goat": 0, "sow": 1000},
+  "冬": {"job": {"activity": "畑仕事", "place": "camp", "with": [], "why": "冬の草取りで畑の実りが増えるから"}, "family": {"キオ132": {"activity": "畑仕事", "place": "camp", "why": "畑の草取りを一緒にして実りを守るため"}}, "pick": 0, "plant": 0, "harvest": 0, "eat_goat": 0},
+  "春": {"job": {"activity": "畑仕事", "place": "camp", "with": [], "why": "春も草取りを続けると夏の実りが十分になるから"}, "family": {"キオ132": {"activity": "畑仕事", "place": "camp", "why": "夏の刈り入れにそなえて草取りをするため"}}, "pick": 0, "plant": 0, "harvest": 0, "eat_goat": 0}},
+ "keep": false, "seal": false, "seal_store": [],
+ "accept": {"ホミ177": true}, "accept_rule": {"よその群れ": null, "ほかの村から": null},
+ "judge": {"M648": "ゆるす"}, "judge_rule": null, "feast": [], "leader": null,
+ "trade": {"T1550": false, "T1551": false, "T1552": false}, "trade_rule": {"交換": null, "貸して": null, "max": null, "not": [], "利子": 0}, "demand": null, "share": null, "pay": null, "redeem": null, "market": {"give": {}, "take": [], "pay": null}, "market_day": null, "coin_rate": null, "pact": [], "help": [], "note": [], "guild": null, "workshop": [], "post": [], "head": null, "sell": [], "notice": null, "order": null, "take": null,
+ "knowledge": [{"op": "add", "text": "夏は実った畑を毎日刈り、秋にまいた畑は草取りで次の夏の実りが増える。ヤギは草で養える数より多いので肉にして減らす。", "because": [9086355], "confidence": 0.7}],
+ "proposal": null,
+ "votes": [
+  {"id": "L0", "against": "", "agree": true, "reason": "夜にザガが出るので、離れないほうが安全だから"},
+  {"id": "L3", "against": "", "agree": true, "reason": "複数人なら助け合えるから"},
+  {"id": "L16", "against": "", "agree": true, "reason": "疲れたままだとけがをしやすいから"}],
+ "year_name": "ヤギを減らした年",
+ "feeling": "体はまだ動く。夏の刈り入れを仲間とやりぬきたい。"}

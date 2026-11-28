@@ -1,0 +1,15 @@
+{"say": [{"to": "みんな", "text": "蓄えはたっぷりあるが、ヤギが増えすぎて草が足りない。今年はヤギを少しつぶして肉にして、夏の刈り入れをきちんと終えよう。"}],
+ "year": {
+  "夏": {"job": {"activity": "畑仕事", "place": "camp", "with": [], "why": "夏のうちに刈らないと実が落ちるので、刈り入れを急ぐ"}, "family": {"ホタ100": {"activity": "畑仕事", "place": "camp", "why": "刈り入れを手伝う"}, "オセ115": {"activity": "畑仕事", "place": "camp", "why": "刈り入れを手伝う"}}, "pick": 0, "plant": 0, "harvest": 0, "eat_goat": 3},
+  "秋": {"job": {"activity": "水の作業場で働く", "place": "M6", "with": [], "why": "のこ番として板をひき、水の輪の直しを助ける"}, "family": {"ホタ100": {"activity": "畑仕事", "place": "camp", "why": "畑の草取りで実りを増やす"}, "オセ115": {"activity": "畑仕事", "place": "camp", "why": "畑の草取りで実りを増やす"}}, "pick": 0, "plant": 0, "harvest": 0, "eat_goat": 3, "sow": 20},
+  "冬": {"job": {"activity": "水の作業場で働く", "place": "M6", "with": [], "why": "冬も板をひいて、水の道の手入れを進める"}, "family": {"ホタ100": {"activity": "畑仕事", "place": "camp", "why": "畑の草取りを続ける"}, "オセ115": {"activity": "畑仕事", "place": "camp", "why": "畑の草取りを続ける"}}, "pick": 0, "plant": 0, "harvest": 0, "eat_goat": 3},
+  "春": {"job": {"activity": "畑仕事", "place": "camp", "with": [], "why": "夏の実りに向けて草取りをする"}, "family": {"ホタ100": {"activity": "畑仕事", "place": "camp", "why": "草取りをする"}, "オセ115": {"activity": "畑仕事", "place": "camp", "why": "草取りをする"}}, "pick": 0, "plant": 0, "harvest": 0, "eat_goat": 3}},
+ "keep": false, "seal": false, "seal_store": [],
+ "accept": {"ホミ177": true}, "accept_rule": {"よその群れ": null, "ほかの村から": null},
+ "judge": {"M648": "ゆるす"}, "judge_rule": null, "feast": [], "leader": null,
+ "trade": {"T1550": false, "T1551": false, "T1552": false}, "trade_rule": {"交換": null, "貸して": null, "max": null, "not": [], "利子": 0}, "demand": null, "share": null, "pay": null, "redeem": null, "market": {"give": {}, "take": [], "pay": null}, "market_day": null, "coin_rate": null, "pact": [], "help": [], "note": [], "guild": null, "workshop": [], "post": [], "head": null, "sell": [], "notice": null, "order": null, "take": null,
+ "knowledge": [],
+ "proposal": null,
+ "votes": [],
+ "year_name": "ヤギ多く草足りぬ年",
+ "feeling": "蓄えは多くて安心だが、ヤギが増えすぎているのが気がかりだ。"}

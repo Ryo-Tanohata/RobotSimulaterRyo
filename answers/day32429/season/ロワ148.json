@@ -1,0 +1,21 @@
+{"say": [{"to": "みんな", "text": "うちはまだ住まいがなくて、この秋も雨の夜に五回濡れたよ。この秋はタユとふたりで、少しずつでも自分の家の住まいを建てていくつもりだ。"}, {"to": "タユ155", "text": "タユ、無理はしなくていい。ふたりで柱を一本ずつ立てていこう。"}],
+ "job": {"activity": "住まいを建てる", "place": "camp", "with": ["タユ155"], "why": "家の住まいがなく、雨の夜にたびたび外で濡れるから"},
+ "sow": 0, "pick": 0, "plant": 0, "harvest": 0, "eat_goat": 0,
+ "accept": {"ヒセ178": true},
+ "family": {"タユ155": {"activity": "住まいを建てる", "place": "camp", "why": "ふたりで建てれば早くできて、冬の雨をしのげるから"}},
+ "keep": false,
+ "judge": {"M649": "ゆるす", "M650": "ゆるす", "M651": "ゆるす"},
+ "feast": false, "leader": "ヒセ89",
+ "trade": {"T1554": false},
+ "seal": false, "seal_store": false, "demand": null, "share": null, "pay": null, "redeem": null,
+ "pact": [], "help": [], "note": [], "guild": null, "workshop": [], "post": [], "head": null, "sell": [], "notice": null, "order": null, "take": null,
+ "knowledge": [{"op": "add", "text": "住まいのない家は、この前の季節も雨の夜に五回外で濡れた。自分の家の住まいを建てるのが先だ", "because": [], "confidence": 0.9}],
+ "proposal": null,
+ "votes": [
+  {"id": "L1602", "against": "板を使いすぎると、ほかの直しに回らないかもしれない", "agree": true, "reason": "うちも住まいがなく、雨の夜に濡れるのをなくしたいから"},
+  {"id": "L1592", "against": "量を覚えていないと、見込みでもめるかもしれない", "agree": true, "reason": "少しの種でもめごとが長引くより、返して早く収めたほうがいいから"},
+  {"id": "L1596", "against": "住まいを建てる手がへる", "agree": true, "reason": "草取りをすれば夏の実りが増えるから"},
+  {"id": "L1597", "against": "ヤギをつぶしすぎると、あとで足りなくなるかもしれない", "agree": false, "reason": "ヤギはいなくなったばかりで、いまの数がよくわからないから、急がないほうがいい"},
+  {"id": "L1600", "against": "冬に住まいを建てる手がへる", "agree": true, "reason": "輪が回れば粉ひきの手が浮くから"}
+ ],
+ "feeling": "今年こそ、雨の夜に屋根の下で眠りたい。"}

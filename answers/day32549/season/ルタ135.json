@@ -1,0 +1,20 @@
+{"say": [{"to": "みんな", "text": "秋は千つかみまいて、冬の草取りに備えよう。わしも畑に出るよ。"}],
+ "job": {"activity": "畑仕事", "place": "camp", "with": [], "why": "秋にまいた畑は冬と春の草取りで実りが増える。年寄りでも手を貸せるので続ける。"},
+ "sow": 1000, "pick": 0, "plant": 0, "harvest": 0, "eat_goat": 0, "keep": false,
+ "judge": {"M652": "ゆるす", "M653": "ゆるす", "M654": "ゆるす"},
+ "feast": false, "leader": null,
+ "trade": {"T1563": false, "T1564": false, "T1565": "村"},
+ "seal": false, "seal_store": false, "demand": null, "share": null, "pay": null, "redeem": null, "pact": [], "help": [], "note": [], "guild": null, "workshop": [], "post": [], "head": null, "sell": [], "notice": null, "order": null, "take": null,
+ "knowledge": [{"op": "add", "text": "秋に千つかみまいて、冬と春に草取りをすると、次の夏の実りが多い。", "because": [9266502], "confidence": 0.7}],
+ "proposal": null,
+ "votes": [
+  {"id": "L1632", "against": "", "agree": true, "reason": "夏の刈り入れの前に鎌が直れば、みんなが助かる。"},
+  {"id": "L1633", "against": "", "agree": true, "reason": "ヤギが多すぎるので、つぶして干し肉にするのはよい。"},
+  {"id": "L1634", "against": "", "agree": true, "reason": "鎌と水の道が整えば夏の実りが安心だ。"},
+  {"id": "L1635", "against": "", "agree": true, "reason": "寝こんだ人にやさしい手当ては大事だ。"},
+  {"id": "L1636", "against": "", "agree": true, "reason": "草の分をこえるヤギは減らすのがよい。"},
+  {"id": "L1637", "against": "", "agree": true, "reason": "夏は毎夕刈りきるのが大事だと覚えている。"},
+  {"id": "L1638", "against": "", "agree": true, "reason": "長引くもめごとは、ゆるして終わらせたほうがよい。"},
+  {"id": "L1639", "against": "", "agree": true, "reason": "小さい子の家を助け合うのはよいことだ。"}
+ ],
+ "feeling": "年はとったが、みんなと畑に出られるのがありがたい。"}

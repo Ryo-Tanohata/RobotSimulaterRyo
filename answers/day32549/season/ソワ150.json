@@ -1,0 +1,18 @@
+{"say": [{"to": "みんな", "text": "秋のはじめに千つかみをまくよ。冬の前に、みんなでおしゃべりしながら畑の草取りをしようね。"}],
+ "job": {"activity": "畑仕事", "place": "camp", "with": [], "why": "秋にまく畑は草取りをすると実りが増える。みんなと畑で話しながら働けるのもうれしい。"},
+ "sow": 1000, "pick": 0, "plant": 0, "harvest": 0, "eat_goat": 0,
+ "family": {
+  "ネイ150": {"activity": "畑仕事", "place": "camp", "why": "畑の草取りで来年の実りを増やすため。"},
+  "ラキ154": {"activity": "畑仕事", "place": "camp", "why": "畑の草取りで来年の実りを増やすため。"},
+  "ソナ154": {"activity": "畑仕事", "place": "camp", "why": "畑の草取りで来年の実りを増やすため。"},
+  "ヒセ157": {"activity": "畑仕事", "place": "camp", "why": "畑の草取りで来年の実りを増やすため。"},
+  "ロワ157": {"activity": "畑仕事", "place": "camp", "why": "畑の草取りで来年の実りを増やすため。"}
+ },
+ "keep": false,
+ "judge": {"M652": "ゆるす", "M653": "ゆるす", "M654": "ゆるす"},
+ "feast": false, "leader": null, "trade": {"T1563": false, "T1564": false},
+ "seal": false, "seal_store": false, "demand": null, "share": null, "pay": null, "redeem": null, "pact": [], "help": [], "note": [], "guild": null, "workshop": [], "post": [], "head": null, "sell": [], "notice": null, "order": null, "take": null,
+ "knowledge": [],
+ "proposal": null,
+ "votes": [],
+ "feeling": "蓄えはたっぷりあって安心。家族みんなで畑に出られるのがたのしみ。"}

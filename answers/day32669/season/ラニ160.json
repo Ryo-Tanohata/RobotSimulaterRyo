@@ -1,0 +1,12 @@
+{"say": [{"to": "みんな", "text": "蓄えはたっぷりあるね。この秋は、鋭い石で新しい道具を試してみようと思うよ。"}],
+ "job": {"activity": "道具づくり", "place": "camp", "with": [], "why": "道具の腕に自信があり、蓄えも十分なので、冬の前に道具を整えたい"},
+ "sow": 500, "pick": 0, "plant": 0, "harvest": 0, "eat_goat": 0,
+ "family": {"ケセ160": {"activity": "畑仕事", "place": "camp", "why": "畑の草取りが足りないと実りが減るので手伝う"}},
+ "keep": false,
+ "judge": {"M655": "ゆるす", "M656": "ゆるす", "M657": "ゆるす"},
+ "feast": false, "leader": null, "trade": {"T1573": false}, "seal": false, "seal_store": false,
+ "demand": null, "share": null, "pay": null, "redeem": null, "pact": [], "help": [], "note": [], "guild": null, "workshop": [], "post": [], "head": null, "sell": [], "notice": null, "order": null, "take": null,
+ "knowledge": [{"op": "add", "text": "村の蓄えには草の種がたくさんあり、この秋は食べ物の心配が少ない", "because": [], "confidence": 0.6}],
+ "proposal": null,
+ "votes": [{"id": "L0", "against": "", "agree": true, "reason": "夜に危ない獣が出るなら、みんなで離れないほうが安心だから"}],
+ "feeling": "おだやかで、新しい道具づくりが楽しみ"}

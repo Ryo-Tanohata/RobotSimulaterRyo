@@ -1,0 +1,10 @@
+{"say": [{"to": "みんな", "text": "蓄えはたっぷりある。わしは林で獲物をとって冬にそなえる。"}],
+ "job": {"activity": "狩り", "place": "camp", "with": [], "why": "蓄えは多いが、狩りの腕には自信がある。肉をとって冬に足したい。"},
+ "sow": 1000, "pick": 0, "plant": 0, "harvest": 0, "eat_goat": 0,
+ "family": {"ホタ108": {"activity": "採集", "place": "camp", "why": "木の実や芋を集めて、家の食べ物を増やすため。"}},
+ "keep": false,
+ "judge": {"M655": "ゆるす", "M656": "ゆるす", "M657": "ゆるす"},
+ "feast": false, "leader": "なし", "trade": {"T1573": "村"}, "seal": false, "seal_store": false, "demand": null, "share": null, "pay": null, "redeem": null, "pact": [], "help": [], "note": [], "guild": null, "workshop": [], "post": [], "head": null, "sell": [], "notice": null, "order": null, "take": null,
+ "knowledge": [{"op": "add", "text": "秋のはじめ、畑はなく蓄えはたっぷりある。草の種を少しまき、林で肉をとって冬にそなえる。", "because": [9389529], "confidence": 0.6}],
+ "proposal": null,
+ "votes": []}

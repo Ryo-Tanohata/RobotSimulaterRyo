@@ -1,0 +1,7 @@
+{"say": [{"to": "みんな", "text": "秋の畑には蓄えの種をたっぷりまこう。わたしは子どもたちに字を教えるよ。"}],
+ "job": {"activity": "字を教える", "place": "camp", "with": [], "why": "村の子が字を読めると、知らせ板や帳がわかって暮らしが広がるから"}, "sow": 1000, "pick": 0, "plant": 0, "harvest": 0, "eat_goat": 0, "family": {"シエ144": {"activity": "畑仕事", "place": "camp", "why": "秋にまいた畑の草取りで、次の夏の実りが増えるから"}, "ソナ156": {"activity": "水の道を掘る", "place": "camp", "why": "水の道の手入れがまだたくさん残っていて、若い力が役に立つから"}, "ホミ158": {"activity": "畑仕事", "place": "camp", "why": "草取りの手が多いほど実りが増えるから"}}, "keep": false,
+ "judge": {"M652": "ゆるす", "M653": "ゆるす", "M654": "ゆるす"}, "feast": false, "leader": null, "trade": {"T1563": "断る", "T1564": "断る", "T1565": "受けとる"}, "seal": false, "seal_store": false, "demand": null, "share": null, "pay": null, "redeem": null, "pact": [], "help": [], "note": [], "guild": null, "workshop": [], "post": [], "head": null, "sell": [], "notice": null, "order": null, "take": null,
+ "knowledge": [{"op": "add", "text": "秋に蓄えの草の種をまき、冬まで草取りをすると、次の夏の実りが増える", "because": [9266492], "confidence": 0.7}],
+ "proposal": null,
+ "votes": [],
+ "feeling": "蓄えは十分で落ち着いている。子どもたちに字を教えるのが楽しみだ。"}

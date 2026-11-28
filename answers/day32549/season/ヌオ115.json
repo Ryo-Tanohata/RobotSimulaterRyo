@@ -1,0 +1,14 @@
+{"say": [{"to": "みんな", "text": "秋は畑に種をまいて、草を取っておく。冬のあいだもそれを続ければ、夏の実りが増える。"}],
+ "job": {"activity": "畑仕事", "place": "camp", "with": [], "why": "まいた畑の草を取れば、次の夏の実りが増えるから"}, "sow": 1000, "pick": 10, "plant": 0, "harvest": 0, "eat_goat": 0,
+ "family": {"ヌオ126": {"activity": "採集", "place": "camp", "why": "採集が得意なので、そばの木の実を集めてもらう"}, "アコ150": {"activity": "畑仕事", "place": "camp", "why": "まだ若いので、わしと一緒に畑で草取りを覚えてもらう"}},
+ "keep": true,
+ "judge": {"M652": "ゆるす", "M653": "ゆるす", "M654": "ゆるす"}, "feast": false, "leader": "ヒセ89", "trade": {"T1563": false, "T1564": false}, "seal": false, "seal_store": false, "demand": null, "share": null, "pay": null, "redeem": null, "pact": [], "help": [], "note": [], "guild": null, "workshop": [], "post": [], "head": null, "sell": [], "notice": null, "order": null, "take": null,
+ "knowledge": [{"op": "add", "text": "蓄えの草の種は、土器に入れていても少しは傷む", "because": [9266502], "confidence": 0.7}],
+ "proposal": null,
+ "votes": [
+  {"id": "L1636", "against": "よその村とのつきあいが減るかもしれない", "agree": true, "reason": "ヤギが多すぎるとやせていなくなるので、へらしたほうがよい"},
+  {"id": "L1638", "against": "言い出した家が損をするかもしれない", "agree": true, "reason": "もめごとを長引かせず、刈る前に板に書けば次から困らない"},
+  {"id": "L1637", "against": "毎夕刈ると疲れる", "agree": true, "reason": "うちにも小さい子がいるので、子の薬をそろえたい"},
+  {"id": "L1632", "against": "道具の得意な人に手間がかかる", "agree": true, "reason": "鎌がそろえば夏の刈り入れが楽になる"}
+ ],
+ "feeling": "畑と木の実があれば、今年の冬も越せるだろう。"}

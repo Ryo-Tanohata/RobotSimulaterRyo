@@ -1,0 +1,19 @@
+{"say": [{"to": "みんな", "text": "わしは年寄りだが、秋もM26ののこ場で板をひくよ。若い者も手が空いたら顔を出してくれ。"}],
+ "job": {"activity": "水の作業場で働く", "place": "M26", "with": [], "why": "M26ののこ番として、季節ごとに板をひく務めを続ける。板は家と村の役に立つ"},
+ "sow": 1000, "pick": 0, "plant": 0, "harvest": 0, "eat_goat": 0, "accept": {"ヒセ178": true},
+ "family": {
+  "ロワ77": {"activity": "水の作業場で働く", "place": "M26", "why": "M26ののこ番なので、板をひく仕事を続ける"},
+  "セオ81": {"activity": "水の作業場で働く", "place": "M26", "why": "M26ののこ番なので、板をひく仕事を続ける"},
+  "ナセ82": {"activity": "水の作業場で働く", "place": "M26", "why": "M26ののこ番なので、板をひく仕事を続ける"},
+  "オネ82": {"activity": "水の作業場で働く", "place": "M26", "why": "M26ののこ番なので、板をひく仕事を続ける"},
+  "タユ83": {"activity": "水の作業場で働く", "place": "M26", "why": "家の仲間といっしょに板をひけば、はかどりがよい"}
+ },
+ "keep": false,
+ "judge": {"M649": "ゆるす", "M650": "ゆるす", "M651": "ゆるす"},
+ "feast": false, "leader": null,
+ "trade": {"T1553": "村", "T1554": false, "T1555": "村"},
+ "seal": false, "seal_store": false, "demand": null, "share": null, "pay": null, "redeem": null, "pact": [], "help": [], "note": [], "guild": null, "workshop": [], "post": [], "head": null, "sell": [], "notice": null, "order": null, "take": null,
+ "knowledge": [{"op": "add", "text": "秋のはじめに蓄えの草の種を千つかみまくと、次の夏の実りが増える。ヤギは多すぎるので受けない。", "because": [], "confidence": 0.7}],
+ "proposal": null,
+ "votes": [],
+ "mood": "年は取ったが体は軽い。ののこ場の仕事を続けられるのがうれしい。"}

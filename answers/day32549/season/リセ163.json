@@ -1,0 +1,13 @@
+{"say": [{"to": "みんな", "text": "今年の秋も林で狩りをして、冬のために肉をためるよ。"}],
+ "job": {"activity": "狩り", "place": "東林12", "with": [], "why": "狩りの腕が一番高く、秋に肉をためると冬の足しになると覚えているから。"},
+ "sow": 0, "pick": 0, "plant": 0, "harvest": 0, "eat_goat": 0,
+ "family": {"タユ163": {"activity": "採集", "place": "camp", "why": "採集の腕が高く、家の食べ物を増やせるから。"}, "ヒセ163": {"activity": "狩り", "place": "東林12", "why": "狩りの腕が高く、肉を冬の足しにできるから。"}},
+ "keep": false,
+ "judge": {"M652": "ゆるす", "M653": "ゆるす", "M654": "ゆるす"},
+ "feast": false, "leader": null,
+ "trade": {"T1563": false, "T1564": false},
+ "seal": false, "seal_store": false, "demand": null, "share": null, "pay": null, "redeem": null, "pact": [], "help": [], "note": [], "guild": null, "workshop": [], "post": [], "head": null, "sell": [], "notice": null, "order": null, "take": null,
+ "knowledge": [{"op": "add", "text": "秋に林で狩りを続けると肉がたまり、冬の足しになる。今年もそうする。", "because": [], "confidence": 0.7}],
+ "proposal": null,
+ "votes": [],
+ "feeling": "今年も落ち着いて狩りに出られそうで、ほっとしている。"}

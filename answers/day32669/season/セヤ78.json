@@ -1,0 +1,14 @@
+{"say": [{"to": "みんな", "text": "蔵には種がたっぷりある。わたしは秋も M6 でのこをひいて板を作るよ。まく種はけずらず、泥出しの板も足そう。"}],
+ "job": {"activity": "水の作業場で働く", "place": "M6", "with": [], "why": "のこ番として毎季節ひいてきた。板があると水の道の手入れ(あと10338人日)が半分ですむから、続ける。"},
+ "sow": 600, "pick": 0, "plant": 0, "harvest": 0, "eat_goat": 0,
+ "family": {
+  "ヌオ81": {"activity": "水の作業場で働く", "place": "M6", "why": "M6ののこ番。板をひいて水の道の手入れを助ける。"},
+  "トナ89": {"activity": "水の作業場で働く", "place": "M6", "why": "M6ののこ番。続けて板を作る。"}
+ },
+ "keep": false,
+ "judge": {"M655": "ゆるす", "M656": "ゆるす", "M657": "ゆるす"},
+ "feast": false, "leader": null, "trade": {"T1573": false}, "seal": false, "seal_store": false, "demand": null, "share": null, "pay": null, "redeem": null, "pact": [], "help": [], "note": [], "guild": null, "workshop": [], "post": [], "head": null, "sell": [], "notice": null, "order": null, "take": null,
+ "knowledge": [{"op": "add", "text": "秋は種をけずらずにまき、水ののこで板をひくと、水の道の手入れが早く進む。ヤギは多いので、よその村のヤギは受けない。", "because": [9387483, 9389298], "confidence": 0.7}],
+ "proposal": null,
+ "votes": [],
+ "feeling": "蔵が満ちていて落ち着く。今年も手を動かして村を支えたい。"}

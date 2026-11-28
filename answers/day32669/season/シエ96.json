@@ -1,0 +1,22 @@
+{"say": [{"to": "みんな", "text": "のこの音がなじんできた。ヤギが多すぎるから、冬の前に何頭か肉にしよう。"}],
+ "job": {"activity": "水の作業場で働く", "place": "M6", "with": [], "why": "のこ番として、板をひいて水の輪や水の道の手入れを楽にしたいから。"},
+ "sow": 300, "pick": 0, "plant": 1, "harvest": 0, "eat_goat": 0,
+ "family": {
+  "ホタ100": {"activity": "水の作業場で働く", "place": "M6", "why": "板をひく人手が要るから。"},
+  "オセ115": {"activity": "水の作業場で働く", "place": "M6", "why": "帳面番として作業場を支えるから。"},
+  "セヤ120": {"activity": "畑仕事", "place": "camp", "why": "秋にまいた畑の草取りで実りを守るため。"},
+  "シエ120": {"activity": "畑仕事", "place": "camp", "why": "草取りで実りを増やすため。"},
+  "ルタ125": {"activity": "水の作業場で働く", "place": "M6", "why": "板をひいて手入れを進めるため。"},
+  "キオ126": {"activity": "畑仕事", "place": "camp", "why": "草取りで冬と春の実りを守るため。"},
+  "ホタ126": {"activity": "ヤギの世話", "place": "camp", "why": "ヤギが増えすぎているので見まわるため。"},
+  "セヤ129": {"activity": "畑仕事", "place": "camp", "why": "草取りで実りを守るため。"},
+  "オセ131": {"activity": "水の作業場で働く", "place": "M6", "why": "板をひいて家に板を持ち帰るため。"},
+  "ハソ133": {"activity": "畑仕事", "place": "camp", "why": "草取りを分け合うため。"},
+  "ヒセ139": {"activity": "畑仕事", "place": "camp", "why": "草取りを分け合うため。"}
+ },
+ "keep": false,
+ "judge": {}, "feast": false, "leader": null, "trade": {}, "seal": false, "seal_store": false, "demand": null, "share": null, "pay": null, "redeem": null, "pact": [], "help": [], "note": [], "guild": null, "workshop": [], "post": [], "head": null, "sell": [], "notice": null, "order": null, "take": null,
+ "knowledge": [{"op": "add", "text": "M6 の水ののこで木をひくと、板がたまり、水の輪や水の道の手入れが楽になる。", "because": [9387516, 9388423], "confidence": 0.7}],
+ "proposal": null,
+ "votes": [],
+ "feeling": "村の蓄えは多くて安心だ。静かに板をひく日々がありがたい。"}

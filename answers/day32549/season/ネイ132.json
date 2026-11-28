@@ -1,0 +1,10 @@
+{"say": [{"to": "みんな", "text": "秋だ。蓄えはたっぷりあるが、千つかみはまいておく。冬と春は草取りに出るぞ。"}],
+ "job": {"activity": "畑仕事", "place": "camp", "with": [], "why": "秋にまいた畑は草取りをしないと実りが3割になる。蓄えは多いが、来年の実りを守るために草取りをする。"},
+ "sow": 1000, "pick": 0, "plant": 0, "harvest": 0, "eat_goat": 0,
+ "family": {"キサ144": {"activity": "畑仕事", "place": "camp", "why": "畑の草取りは人手が多いほど実りが守れるので、いっしょに働く。"}, "ホタ155": {"activity": "畑仕事", "place": "camp", "why": "若い力で草取りを手伝い、来年の実りを守る。"}},
+ "keep": false,
+ "judge": {}, "feast": false, "leader": null, "trade": {}, "seal": false, "seal_store": false, "demand": null, "share": null, "pay": null, "redeem": null, "pact": [], "help": [], "note": [], "guild": null, "workshop": [], "post": [], "head": null, "sell": [], "notice": null, "order": null, "take": null,
+ "knowledge": [{"op": "add", "text": "蓄えは約514日分あり、秋に千つかみまいて冬まで草取りを続ければ安心して暮らせる", "because": [], "confidence": 0.6}],
+ "proposal": null,
+ "votes": [],
+ "feeling": "蓄えは多くて安心だ。いつも通り畑に出て、体を動かして過ごしたい。"}

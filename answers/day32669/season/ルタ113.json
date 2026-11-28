@@ -1,0 +1,11 @@
+{"say": [{"to": "みんな", "text": "蓄えはたっぷりある。今年の秋も草の種をまいて、冬には畑の草取りをみんなでやろう。"}],
+ "job": {"activity": "畑仕事", "place": "camp", "with": [], "why": "畑の草取りをして、次の夏の実りをよくするため"},
+ "sow": 1000, "pick": 0, "plant": 0, "harvest": 0, "eat_goat": 0,
+ "family": {"リセ136": {"activity": "畑仕事", "place": "camp", "why": "畑の草取りを手伝うため"}, "ケセ153": {"activity": "畑仕事", "place": "camp", "why": "若い力で畑の草取りをするため"}, "ラニ161": {"activity": "畑仕事", "place": "camp", "why": "子も畑を手伝えるから"}},
+ "keep": false,
+ "judge": {"M655": "ゆるす", "M656": "ゆるす", "M657": "ゆるす"},
+ "feast": false, "leader": null, "trade": {"T1573": false}, "seal": false, "seal_store": false, "demand": null, "share": null, "pay": null, "redeem": null, "pact": [], "help": [], "note": [], "guild": null, "workshop": [], "post": [], "head": null, "sell": [], "notice": null, "order": null, "take": null,
+ "knowledge": [{"op": "add", "text": "蓄えはたっぷりあるので、秋に千つかみまいて冬に草取りをすれば、次の夏もよく実る", "because": [], "confidence": 0.8}],
+ "proposal": null,
+ "votes": [],
+ "feeling": "蓄えもあって安心。畑をよく育てたい。"}

@@ -1,0 +1,11 @@
+{"say": [{"to": "みんな", "text": "秋の畑にたっぷり種をまいて、冬と春の草取りに手を出そう。うちも畑に出るよ。"}],
+ "job": {"activity": "畑仕事", "place": "camp", "with": [], "why": "秋にまいた畑は草取りの手が多いほど夏の実りが守られると覚えているから。"},
+ "sow": 1000, "pick": 0, "plant": 0, "harvest": 0, "eat_goat": 0,
+ "family": {"ナセ153": {"activity": "畑仕事", "place": "camp", "why": "草取りの手を増やして、来年の夏の実りを守るため。"}},
+ "keep": false,
+ "judge": {"M652": "ゆるす", "M653": "ゆるす", "M654": "ゆるす"},
+ "feast": false, "leader": null, "trade": {}, "seal": false, "seal_store": false, "demand": null, "share": null, "pay": null, "redeem": null, "pact": [], "help": [], "note": [], "guild": null, "workshop": [], "post": [], "head": null, "sell": [], "notice": null, "order": null, "take": null,
+ "knowledge": [{"op": "add", "text": "秋のはじめに蓄えの草の種を多めに畑へまき、秋・冬・春に家族で草取りをすると、夏の実りが守られる。", "because": [], "confidence": 0.7}],
+ "proposal": null,
+ "votes": [],
+ "feeling": "おなかも満ちていて落ち着いている。畑をみんなで守りたい。"}

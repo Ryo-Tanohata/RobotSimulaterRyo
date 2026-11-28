@@ -1,0 +1,21 @@
+{"say": [{"to": "みんな", "text": "うちにもシエ177という赤んぼうがいる。倉の燃える石で町の頼みを受けて、子の薬をもらってくるよ。わしは秋のあいだ水の道を掘る。手のあく者は一緒に来てくれ。"}, {"to": "ヒセ178", "text": "北から一日歩いてきたのか。よく来たな。ここは蓄えがたっぷりある、安心して暮らすといい。"}],
+ "job": {"activity": "水の道を掘る", "place": "camp", "with": [], "why": "水の道の手入れがまだたくさん残っている。水の来る畑は悪い年でも実りが守れるから"}, "sow": 1000, "pick": 0, "plant": 0, "harvest": 0, "eat_goat": 0, "accept": {"ヒセ178": true}, "family": {"オセ150": {"activity": "畑仕事", "place": "camp", "why": "赤んぼうのそばにいられるキャンプで、まいた畑の草取りをして夏の実りを増やしてほしい"}}, "keep": false,
+ "judge": {"M649": "ゆるす", "M650": "ゆるす", "M651": "ゆるす"}, "feast": false, "leader": "ヒセ89", "trade": {"T1554": false}, "seal": false, "seal_store": false, "demand": null, "share": null, "pay": null, "redeem": null, "pact": [], "help": [], "note": [], "guild": null, "workshop": [], "post": [], "head": null, "sell": [], "notice": "赤んぼうの家は倉の燃える石で町の頼みを受け子の薬を。秋は手のあく人で水の道を掘ろう", "order": null, "take": {"頼み": 169, "人": ["ラキ146"]},
+ "knowledge": [{"op": "add", "text": "倉に燃える石が 2500 kg あれば、町の頼みを受けてすぐ子の薬 4 包みと替えられる", "because": [], "confidence": 0.6}],
+ "proposal": null,
+ "votes": [
+  {"id": "L1590", "against": "夏は刈り入れの手が足りなくなるかもしれない", "agree": true, "reason": "板があれば水の道の土どめがはかどる"},
+  {"id": "L1591", "against": "燃える石の少ない家は受けられない", "agree": true, "reason": "うちにも赤んぼうがいる。薬と手当てで子が助かる"},
+  {"id": "L1592", "against": "見込みの量で返すと多すぎることもある", "agree": true, "reason": "もめごとは早く収めたほうがいい"},
+  {"id": "L1593", "against": "ヤギを受けないと交換の相手が減る", "agree": true, "reason": "ヤギが多すぎるとやせていなくなる"},
+  {"id": "L1594", "against": "書く手間がかかる", "agree": true, "reason": "刈り落としを減らし、水の道も進む"},
+  {"id": "L1595", "against": "掘る人の手がほかの仕事から抜ける", "agree": true, "reason": "小さい子の命が先だ"},
+  {"id": "L1596", "against": "とくにない", "agree": true, "reason": "水の道と草取りで夏の実りが増える"},
+  {"id": "L1597", "against": "30 頭は多すぎるかもしれない", "agree": true, "reason": "ヤギが草の分をこえている"},
+  {"id": "L1598", "against": "とくにない", "agree": true, "reason": "病の人にわかした水は効く"},
+  {"id": "L1599", "against": "とくにない", "agree": true, "reason": "わしが出した掟だ。刈らずに落とすのはもったいない"},
+  {"id": "L1600", "against": "直す輪がもうないと休むことになる", "agree": false, "reason": "いま直す水の輪は残っていない。水の道を掘るほうがいい"},
+  {"id": "L1601", "against": "直す輪がもうない", "agree": true, "reason": "鎌を直すのは夏の刈り入れに役立つ"},
+  {"id": "L1602", "against": "板を使いすぎるかもしれない", "agree": true, "reason": "雨の夜に外で濡れる人をなくしたい"}
+ ],
+ "feeling": "赤んぼうのために薬がもらえそうで、少しほっとしている"}

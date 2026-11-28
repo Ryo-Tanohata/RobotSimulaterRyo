@@ -1,0 +1,7 @@
+{"say": [{"to": "みんな", "text": "蓄えは十分ある。秋は水の道の泥出しを手伝うよ。"}],
+ "job": {"activity": "水の道を掘る", "place": "camp", "with": [], "why": "水の道の手入れがまだ たくさん残っているので、手伝う"}, "sow": 300, "pick": 0, "plant": 0, "harvest": 0, "eat_goat": 0, "family": {"ムイ132": {"activity": "畑仕事", "place": "camp", "why": "秋にまいた畑の草取りで、来年の実りを増やすため"}, "キサ150": {"activity": "採集", "place": "camp", "why": "採集が得意なので、食べ物を集める"}, "セヤ160": {"activity": "畑仕事", "place": "camp", "why": "草取りなら年が若くてもできる"}}, "keep": false,
+ "judge": {"M655": "ゆるす", "M656": "ゆるす", "M657": "ゆるす"}, "feast": false, "leader": "ヒセ89", "trade": {"T1573": false}, "seal": false, "seal_store": false, "demand": null, "share": null, "pay": null, "redeem": null, "pact": [], "help": [], "note": [], "guild": null, "workshop": [], "post": [], "head": null, "sell": [], "notice": null, "order": null, "take": null,
+ "knowledge": [{"op": "add", "text": "ヤギが草で養える数をこえているので、よその村のヤギの申し出は受けないほうがよい。", "because": [9389532], "confidence": 0.6}],
+ "proposal": null,
+ "votes": [{"id": "L0", "against": "", "agree": true, "reason": "夜はザガが出るので、今も大事な決まりだと思う"}],
+ "feeling": "蓄えがたっぷりあって安心している。体を動かして村の役に立ちたい。"}

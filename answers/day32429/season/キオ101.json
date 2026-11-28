@@ -1,0 +1,17 @@
+{"say": [{"to": "みんな", "text": "木の実は十分ある。わたしは林の木の実を取りに行く。冬の前に蓄えを厚くしておきたい。"}],
+ "job": {"activity": "採集", "place": "東林12", "with": [], "why": "採集の腕が一番たしかで、冬の前に食べ物を集めておきたいから"},
+ "sow": 0, "pick": 20, "plant": 1, "harvest": 0, "eat_goat": 0,
+ "family": {
+  "キサ105": {"activity": "狩り", "place": "南林12", "why": "狩りの腕が高いので、肉を冬に備えて取ってもらう"},
+  "キオ107": {"activity": "採集", "place": "西草原12", "why": "採集が得意で、草原で食べ物を集める"},
+  "リセ111": {"activity": "採集", "place": "北林12", "why": "採集が得意なので、木の実を集める"},
+  "ヒセ131": {"activity": "採集", "place": "東林12", "why": "採集が得意なので、冬の蓄えを増やす"},
+  "ネイ133": {"activity": "採集", "place": "西草原12", "why": "小さい子もいるので近くで採集する"},
+  "セヤ149": {"activity": "探索", "place": "北林28", "why": "若くて元気なので、まだ見ぬ場所を見てきてもらう"}
+ },
+ "keep": false, "judge": {}, "feast": false, "leader": null, "trade": {}, "seal": false, "seal_store": false,
+ "demand": null, "share": null, "pay": null, "redeem": null, "pact": [], "help": [], "note": [], "guild": null, "workshop": [], "post": [], "head": null, "sell": [], "notice": null, "order": null, "take": null,
+ "knowledge": [{"op": "add", "text": "冬は木の実も草の種も実らないので、秋のうちに食べ物を集めておく", "because": [], "confidence": 0.8}],
+ "proposal": null,
+ "votes": [],
+ "feeling": "体は軽い。冬の前に、まだ知らない林の奥も見てみたい。"}
