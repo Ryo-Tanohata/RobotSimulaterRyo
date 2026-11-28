@@ -1,0 +1,13 @@
+{"say": [{"to": "みんな", "text": "秋だ。木の実はたくさんなっている。冬の前に、みんなで食べ物をたくわえよう。"}],
+ "job": {"activity": "採集", "place": "camp", "with": [], "why": "採集の腕が一番高く、冬に向けて食べ物を集めるのが家と村のためになるから"},
+ "sow": 0, "pick": 40, "plant": 1, "harvest": 0, "eat_goat": 0,
+ "family": {"ヌオ149": {"activity": "採集", "place": "camp", "why": "採集の腕が高いので、冬の前に食べ物を集める"}, "ホミ153": {"activity": "採集", "place": "camp", "why": "まず食べ物を集めて、家と村の蓄えを守る"}},
+ "keep": false,
+ "judge": {"M652": "ゆるす", "M653": "ゆるす", "M654": "ゆるす"},
+ "feast": false, "leader": null,
+ "trade": {"T1563": false, "T1564": false, "T1565": false},
+ "seal": false, "seal_store": false, "demand": null, "share": null, "pay": null, "redeem": null, "pact": [], "help": [], "note": [], "guild": null, "workshop": [], "post": [], "head": null, "sell": [], "notice": null, "order": null, "take": null,
+ "knowledge": [{"op": "add", "text": "秋は木の実がたくさんなる。冬は実らないので、今のうちに集めておくとよい。", "because": [], "confidence": 0.6}],
+ "proposal": null,
+ "votes": [],
+ "feeling": "体は元気だ。冬に向けて、せっせと働こうという気持ちだ。"}

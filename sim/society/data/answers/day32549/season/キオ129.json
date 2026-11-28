@@ -1,0 +1,7 @@
+{"say": [{"to": "みんな", "text": "この秋も木の実を集めてくる。蓄えはたっぷりあるが、冬の前に手を休めずにいこう。"}],
+ "job": {"activity": "採集", "place": "東林12", "with": [], "why": "採集がいちばん得意で、冬の前に食べ物を多く集めておきたいから"}, "sow": 200, "pick": 0, "plant": 1, "harvest": 0, "eat_goat": 0, "family": {"ムイ132": {"activity": "採集", "place": "西草原12", "why": "採集が得意で、近い草原で食べ物を集められるから"}, "キサ150": {"activity": "採集", "place": "北林12", "why": "採集が得意で、小さい子の世話もあるので近い林で働くから"}}, "keep": false,
+ "judge": {"M652": "ゆるす", "M653": "ゆるす", "M654": "ゆるす"}, "feast": false, "leader": null, "trade": {}, "seal": false, "seal_store": false, "demand": null, "share": null, "pay": null, "redeem": null, "pact": [], "help": [], "note": [], "guild": null, "workshop": [], "post": [], "head": null, "sell": [], "notice": null, "order": null, "take": null,
+ "knowledge": [{"op": "add", "text": "秋のはじめに蓄えの草の種を畑にまくと、次の夏に実る。蓄えは今とても多い。", "because": [], "confidence": 0.6}],
+ "proposal": null,
+ "votes": [{"id": "L0", "against": "", "agree": true, "reason": "夜はザガが出るので、キャンプから離れないのは大事だから"}, {"id": "L16", "against": "", "agree": true, "reason": "疲れたら休むのは体を守るために良いから"}],
+ "feeling": "蓄えが多くて安心している。いつもどおり静かに木の実を集めたい。"}

@@ -1,0 +1,22 @@
+{"say": [{"to": "みんな", "text": "秋だね。わしは今季も水のこ場で木をひいて板を出すよ。板があれば水の道の手入れがはかどる。手のあく人は一緒にひこう。"}],
+ "job": {"activity": "水の作業場で働く", "place": "M6", "with": ["ルタ82", "ムイ96"], "why": "のこ番として、板をひいて水の道の手入れを助けたいから。続けて働く。"},
+ "sow": 1000, "pick": 0, "plant": 0, "harvest": 0, "eat_goat": 0,
+ "family": {
+  "ルタ82": {"activity": "水の作業場で働く", "place": "M6", "why": "のこ番として、毎季の務めを続ける。"},
+  "ムイ96": {"activity": "水の作業場で働く", "place": "M6", "why": "のこ番として、板をひく日を続ける。"},
+  "オネ130": {"activity": "字を教える", "place": "camp", "why": "字の読める人を増やしたい。家の子から教える。"},
+  "ケナ128": {"activity": "字を教える", "place": "camp", "why": "子たちに字を教えて、読める人を増やす。"}
+ },
+ "keep": false,
+ "judge": {"M652": "ゆるす", "M653": "ゆるす", "M654": "ゆるす"},
+ "feast": false, "leader": null,
+ "trade": {"T1563": false, "T1564": false, "T1565": "村"},
+ "seal_store": false, "demand": null, "share": null, "pay": null, "redeem": null, "pact": [], "help": [], "note": [], "guild": null, "workshop": [], "post": [], "head": null, "sell": [], "notice": null, "order": null, "take": null,
+ "knowledge": [{"op": "add", "text": "水ののこは人がそろう日ほど板がたくさん出る。板は水の道の手入れの人日をへらす。", "because": [9264124, 9265119], "confidence": 0.7}],
+ "proposal": null,
+ "votes": [
+  {"id": "L1631", "against": "", "agree": true, "reason": "板で水の道を守るのは畑のためになる。"},
+  {"id": "L1638", "against": "", "agree": true, "reason": "長引くもめごとはゆるして終わりにするのがよい。"},
+  {"id": "L1635", "against": "", "agree": true, "reason": "寝こんだ人や小さい子を守れる。"}
+ ],
+ "feeling": "今季も板をひく。体はまだ動くし、木の音は心地よい。"}

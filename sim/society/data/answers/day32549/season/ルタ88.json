@@ -1,0 +1,7 @@
+{"say": [{"to": "みんな", "text": "秋だね。わしは畑の草取りに出る。蓄えはたっぷりあるが、手のあく人は水の道の泥出しも手伝ってやってくれ。"}],
+ "job": {"activity": "畑仕事", "place": "camp", "with": [], "why": "秋にまく畑は来年の夏の実りになる。草取りで実りが増えるので、慣れた畑仕事を続ける"}, "sow": 1000, "pick": 20, "plant": 0, "harvest": 0, "eat_goat": 0, "family": {"ユエ107": {"activity": "畑仕事", "place": "camp", "why": "畑の草取りは人手が多いほど実りが増えるから"}, "ロワ121": {"activity": "水の道を掘る", "place": "camp", "why": "水の道の手入れがまだ大きく残っているので手伝う"}, "ネイ125": {"activity": "水の道を掘る", "place": "camp", "why": "水の道の泥出しは家ごとに人を出す決まりのようなもので、若い者が行く"}}, "keep": false,
+ "judge": {"M652": "ゆるす", "M653": "ゆるす", "M654": "ゆるす"}, "feast": false, "leader": null, "trade": {"T1563": false, "T1564": false, "T1565": "村"}, "seal": false, "seal_store": false, "demand": null, "share": null, "pay": null, "redeem": null, "pact": [], "help": [], "note": [], "guild": null, "workshop": [], "post": [], "head": null, "sell": [], "notice": null, "order": null, "take": null,
+ "knowledge": [{"op": "add", "text": "秋に蓄えの草の種をまき、秋冬の草取りをすると、次の夏の実りが増える", "because": [], "confidence": 0.6}],
+ "proposal": null,
+ "votes": [{"id": "L0", "against": "", "agree": true, "reason": "夜はザガが出て危ないから"}, {"id": "L16", "against": "", "agree": true, "reason": "年をとると疲れが残るので休むのは大事"}],
+ "feeling": "蓄えは多くて安心だ。体が動くうちは畑に出て、みんなと話しながら働きたい。"}

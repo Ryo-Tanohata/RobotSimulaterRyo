@@ -1,0 +1,12 @@
+{"say": [{"to": "みんな", "text": "秋の林は獲物が多い。おれは狩りに出て、冬の肉をたくわえる。ヤギは多すぎるから、少し肉にしよう。"}],
+ "job": {"activity": "狩り", "place": "東林12", "with": ["ホミ93"], "why": "狩りの腕は一番。秋の林は獲物が多いので、冬のための肉をためたい。"},
+ "sow": 300, "pick": 0, "plant": 0, "harvest": 0, "eat_goat": 5,
+ "family": {"ホミ76": {"activity": "採集", "place": "東林12", "why": "木の実を集めて蓄えを助ける。"}, "ホミ93": {"activity": "狩り", "place": "東林12", "why": "腕があるので、いっしょに狩りをして冬の肉をためる。"}},
+ "keep": false,
+ "judge": {"M652": "ゆるす", "M653": "ゆるす", "M654": "ゆるす"},
+ "feast": false, "leader": null, "trade": {"T1563": false, "T1564": false},
+ "seal": false, "seal_store": false, "demand": null, "share": null, "pay": null, "redeem": null, "pact": [], "help": [], "note": [], "guild": null, "workshop": [], "post": [], "head": null, "sell": [], "notice": null, "order": null, "take": null,
+ "knowledge": [],
+ "proposal": null,
+ "votes": [],
+ "feeling": "体はまだ動く。秋の林で肉を取るのが楽しみだ。"}
