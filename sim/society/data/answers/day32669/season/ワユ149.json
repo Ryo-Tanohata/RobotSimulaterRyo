@@ -1,7 +1,0 @@
-{"say": [{"to": "みんな", "text": "秋は家ごとに一人、水の道の泥出しだね。わたしが行くよ。ユエ154は畑の草取りをお願い。"}],
- "job": {"activity": "水の道を掘る", "place": "camp", "with": [], "why": "水の道の手入れがまだ一万人日以上残っていて、知らせ板でも秋は家ごとに一人出そうと言われているから"}, "sow": 1000, "pick": 0, "plant": 0, "harvest": 0, "eat_goat": 0, "family": {"ユエ154": {"activity": "畑仕事", "place": "camp", "why": "まいた畑の草取りで来年の実りを増やすため"}}, "keep": false,
- "judge": {"M655": "ゆるす", "M656": "ゆるす"}, "feast": false, "leader": null, "trade": {"T1573": "村"}, "seal": false, "seal_store": false, "demand": null, "share": null, "pay": null, "redeem": null, "pact": [], "help": [], "note": [], "guild": null, "workshop": [], "post": [], "head": null, "sell": [], "notice": null, "order": null, "take": null,
- "knowledge": [{"op": "add", "text": "秋は家ごとに一人が水の道の泥出しに出ると、村の手入れが進む", "because": [], "confidence": 0.6}],
- "proposal": null,
- "votes": [{"id": "L0", "against": "", "agree": true, "reason": "夜のザガは危ないので、みんなで守るのがよい"}, {"id": "L3", "against": "", "agree": true, "reason": "複数人なら助け合える"}, {"id": "L16", "against": "", "agree": true, "reason": "疲れたまま働くと危ないので休むのは大事"}],
- "feeling": "みんなで水の道を守れるのがうれしい。落ち着いた気持ち。"}

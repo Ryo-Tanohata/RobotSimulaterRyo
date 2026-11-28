@@ -30,3 +30,7 @@ _site/
 sim/society/out/
 # 取ってきた素材・本人の PC の作業場所 (コミットしない)
 .kawabe_work/
+
+# 2026-11-28: 村のデータは非公開の Ryo-Tanohata/forking-paths へ (sim/society/data にそれを clone する。写しの村は data_<名前>)
+sim/society/data/
+sim/society/data_O*/

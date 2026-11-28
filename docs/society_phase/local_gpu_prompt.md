@@ -20,6 +20,14 @@
 - 村のデータ (`sim/society/data/state.json` や記録) は変えない。直すのは見せ方だけ。
 - まず読む: `CLAUDE.md`、`docs/society_phase/video_review_loop.md` (見直しの流れ・気になる所 K1〜K17・終わらせ方)、`docs/society_phase/fashion.md` (時代ごとの服)、`sim/society/tools/human/README.md`。
 
+## 0. 村のデータの置き場所が変わった (2026-11-28。先に読む)
+
+- 村のデータ (`sim/society/data`) は、このリポジトリから外し、非公開のリポジトリ `Ryo-Tanohata/forking-paths` に移した。
+- `git pull` すると、PC の `sim/society/data` の中身はリポジトリの外になり、消える。pull のあとで、次のコマンドでデータを取ってくる (動画も村のデータを読むので要る):
+  `git clone https://github.com/Ryo-Tanohata/forking-paths sim/society/data`
+  (`sim/society/data` が残っていて clone できないときは、中を見てから、その名前を変えるか消してから clone する)
+- 取ってくるには、forking-paths を見られる GitHub の権限がいる (gh auth で Ryo-Tanohata)。
+
 ## 1. 準備 (一度だけ)
 1. 入れるもの: Git for Windows (Git Bash)、Node.js 20 以上、Google Chrome、ffmpeg (PATH に)、Python 3.11 (`py -3.11`。Blender の bpy 用) と Python 3.12 以上 (`py`。ほかの道具用)。足りないものは、入れ方を私に短く伝えてから入れる。
 2. `cd sim/society/video && npm install` (puppeteer-core など)。
