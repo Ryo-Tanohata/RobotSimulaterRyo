@@ -110,13 +110,27 @@ def is_meeting(day):
     return day > 0 and day % MEETING_EVERY == 0
 
 
+def _law_weights(state):
+    """掟の票の重み (2026-11-28 本人の決め「直す」。g7.law_fix があるときだけ)。家の代表だけが答える村 (rep_mode) では、
+    代表の票を、その家の大人の数で重くして数える (g7._vote_weights。よその村への答えなどと同じ数え方)。
+    それまでは 1 人 1 票のままで、答える 100 人ほどでは大人 (約 770 人) の半分に届かず、104 年目 (12461 日目) から掟が 1 つも決まらなかった。
+    law_fix がなければ空 (みな 1 票。前と同じ)"""
+    g = (state.get("era2") or {}).get("g7") or {}
+    if not g.get("law_fix"):
+        return {}
+    import g7 as _g7  # noqa: E402  (g7 は knowledge を読むので、ここで読む)
+    voters = sorted({n for l in state["laws"] for n in l["votes"]})
+    return _g7._vote_weights(state, voters)
+
+
 def settle_meeting(state):
     """集まりの日: 過半数の賛成で採用、採用済みの掟は過半数の反対で廃止"""
     alive = [p["name"] for p in state["people"] if p["alive"] and not p.get("child")]  # 子 (Society 2.0) は投票しない
+    w = _law_weights(state)
     out = []
     for l in state["laws"]:
-        yes = sum(1 for n in alive if l["votes"].get(n) is True)
-        no = sum(1 for n in alive if l["votes"].get(n) is False)
+        yes = sum(w.get(n, 1) for n in alive if l["votes"].get(n) is True)
+        no = sum(w.get(n, 1) for n in alive if l["votes"].get(n) is False)
         if l["status"] == "提案" and yes * 2 > len(alive):
             l["status"], l["changed"] = "採用", state["day"]
             out.append(f"掟「{l['text']}」が採用された (賛成 {yes} / {len(alive)})")

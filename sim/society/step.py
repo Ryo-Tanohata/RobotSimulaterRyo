@@ -723,7 +723,7 @@ REAL_DATA = Path(__file__).parent / "data"  # 本物の村の置き場所 (写�
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=["init", "status", "day", "evening", "night", "export", "resume", "start2", "season", "ask_why", "next_part", "who", "cards", "heavy", "far_rate", "exp3", "exp4", "refresh_prompts", "slim_app", "slim_trust", "office", "office_read"])
+    ap.add_argument("cmd", choices=["init", "status", "day", "evening", "night", "export", "resume", "start2", "season", "ask_why", "next_part", "who", "cards", "heavy", "far_rate", "exp3", "exp4", "refresh_prompts", "slim_app", "slim_trust", "office", "office_read", "law_fix"])
     ap.add_argument("onoff", nargs="?", help="ask_why で、たずねる (on。書かなければ on) か、やめる (off)。cards では、札の表を直したわけ (note)。heavy では on。far_rate では重み (0.5 など)。exp3 では組 (A0・A1・A2)。exp4 では組 (B0・B1)")
     ap.add_argument("--note", default=None, help="exp3・exp4 で、組を入れたわけ (記録に残す)")
     ap.add_argument("--why", default=None, help="refresh_prompts で、お題を書き直すわけ (出来事「区切り」に残す)。slim_app で、軽い形にするわけ (state の app_slim に残す)。slim_trust で、信頼の表の 0 を外すわけ (state の trust_sparse に残す)")
@@ -1545,6 +1545,18 @@ def main():
         save(state)
         export(state)
         print(f"札の表のハッシュを新しくした ({state['era2']['g7']['hints']['cards_sha'][:12]}…)。出来事「区切り」に残した")
+        return
+    if a.cmd == "law_fix":  # 2026-11-28 (本人の決め「直す」): 掟の票を家の大人の数で重くして数え、お題の提案はこの 1 年のものだけにする。g7.law_fix に日を残す
+        g = state["era2"].get("g7")
+        if g is None:
+            sys.exit("law_fix は G7 から (家の代表だけが答える村) の直し")
+        if g.get("law_fix") is not None:
+            print(f"掟の直しは、もう入っている ({g['law_fix']} 日目から。何も変えない)")
+            return
+        g["law_fix"] = state["day"]
+        save(state)
+        print(f"掟の直しを入れた ({state['day']} 日目から): 掟の票は家の大人の数で重く数える・お題の提案はこの 1 年のものだけ。"
+              "すでに書いたお題には入っていないので、step.py refresh_prompts で書き直す")
         return
     if a.cmd == "heavy":  # 2026-10-25 (本人の決め): G8 の続き「重い押し」。g7.heavy に残し、出来事「集落」を書く。世界の乱数は引かない
         import g7  # noqa: E402
