@@ -1,0 +1,7 @@
+{"say": [{"to": "みんな", "text": "畑がからっぽだから、秋のはじめに千つかみまくよ。まいたあとは草取りに通って、次の夏にたっぷり実らせよう。"}, {"to": "アコ112", "text": "うちは二人で分けよう。わたしは草取り、あなたは水の道を頼むよ。"}],
+ "job": {"activity": "畑仕事", "place": "camp", "with": [], "why": "畑がないので千つかみまき、秋の草取りに通って次の夏の実りを守るため"}, "sow": 1000, "pick": 0, "plant": 0, "harvest": 0, "eat_goat": 0, "accept": {"ヒセ178": true}, "family": {"アコ112": {"activity": "水の道を掘る", "place": "camp", "why": "水の道の手入れがまだ多く残っているので、家から一人出して掘る"}}, "keep": false,
+ "judge": {"M649": "ゆるす", "M650": "ゆるす", "M651": "ゆるす"}, "feast": false, "leader": null, "trade": {"T1554": false}, "seal": false, "seal_store": false, "demand": null, "share": null, "pay": null, "redeem": null, "pact": [], "help": [], "note": [], "guild": null, "workshop": [], "post": [], "head": null, "sell": [], "notice": null, "order": null, "take": null,
+ "knowledge": [{"op": "add", "text": "畑のない秋は、はじめに千つかみまいて、秋の草取りに通うと次の夏に畑がよく実る。", "because": [9130380], "confidence": 0.7}],
+ "proposal": null,
+ "votes": [{"id": "L1596", "against": "", "agree": true, "reason": "秋に水の道と草取りを分けて進めるのは、夏の実りを守るのに役立つから"}, {"id": "L1594", "against": "", "agree": true, "reason": "夏の刈り入れで落とさないことが大事だから"}, {"id": "L1599", "against": "", "agree": true, "reason": "刈り残しを減らせるから"}, {"id": "L1589", "against": "", "agree": true, "reason": "草が足りなくなるとヤギも畑も困るから"}],
+ "feeling": "畑に種をまいて、また通う秋がはじまる。落ち着いた気持ちだ。"}

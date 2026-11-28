@@ -1,0 +1,11 @@
+{"say": [{"to": "みんな", "text": "秋のはじめだね。千つかみの種をまいて、冬と春は草取りに通うよ。"}],
+ "job": {"activity": "畑仕事", "place": "camp", "with": [], "why": "秋にまいた畑は草取りをするほど次の夏の実りが増えるから"},
+ "sow": 1000, "pick": 0, "plant": 0, "harvest": 0, "eat_goat": 0,
+ "accept": {"ヒセ178": true},
+ "family": {"ホタ135": {"activity": "畑仕事", "place": "camp", "why": "草取りの人手が多いほど実りが減らないから"}, "タユ149": {"activity": "畑仕事", "place": "camp", "why": "草取りの人手が多いほど実りが減らないから"}},
+ "keep": false,
+ "judge": {}, "feast": false, "leader": null, "trade": {}, "seal": false, "seal_store": false, "demand": null, "share": null, "pay": null, "redeem": null, "pact": [], "help": [], "note": [], "guild": null, "workshop": [], "post": [], "head": null, "sell": [], "notice": null, "order": null, "take": null,
+ "knowledge": [{"op": "add", "text": "秋に千つかみの種をまき、畑仕事で草取りを続けると、次の夏の実りが保てる。", "because": [], "confidence": 0.7}],
+ "proposal": null,
+ "votes": [],
+ "feeling": "蓄えはたっぷりあって落ち着いている。畑をていねいに世話したい。"}

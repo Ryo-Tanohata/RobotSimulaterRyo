@@ -1,0 +1,27 @@
+{"say": [{"to": "みんな", "text": "欠けた鎌や折れた柄は、この秋もうちへ持ってきて。冬の前に刃を研いで、柄をはめ直しておくよ。"}],
+ "job": {"activity": "道具づくり", "place": "camp", "with": [], "why": "道具はわたしがいちばん得意だから。次の夏の刈り入れに、鎌をそろえておきたい"},
+ "sow": 1000, "pick": 0, "plant": 0, "harvest": 0, "eat_goat": 0,
+ "accept": {"ヒセ178": true},
+ "family": {"ホミ152": {"activity": "畑仕事", "place": "camp", "why": "秋にまいた畑の草取りをすれば、次の夏の実りが増えるから"}},
+ "keep": true,
+ "judge": {"M649": "ゆるす", "M650": "ゆるす", "M651": "ゆるす"},
+ "feast": false, "leader": null,
+ "trade": {"T1554": false},
+ "seal": false, "seal_store": false, "demand": null, "share": null, "pay": null, "redeem": null,
+ "pact": [], "help": [], "note": [], "guild": null, "workshop": [], "post": [], "head": null, "sell": [],
+ "notice": "欠けた鎌はテナ131の家へ。小さい子の家は倉の燃える石で町の頼みを受け、子の薬を",
+ "order": null,
+ "take": {"頼み": 169, "人": ["テナ131"]},
+ "knowledge": [
+  {"op": "add", "text": "よその家の畑を刈ったもめごとは、こんども草の種で八から二十三つかみほどの少しの量だった。ゆるすほうが手間がかからない", "because": [9133134, 9133135, 9133136], "confidence": 0.7},
+  {"op": "add", "text": "世話をする人が少なくて、またヤギが十五頭いなくなった。ヤギを受ける交換は得にならない", "because": [9133114], "confidence": 0.8},
+  {"op": "add", "text": "家の倉の燃える石で町の頼み169を受ければ、四歳の娘の子の薬が四包みもらえる", "because": [], "confidence": 0.7}
+ ],
+ "proposal": null,
+ "votes": [
+  {"id": "L1599", "against": "自分の家の畑で手いっぱいの人もいる", "agree": true, "reason": "刈り残して種を落とすのはもったいない"},
+  {"id": "L1600", "against": "冬は家の仕事もある", "agree": true, "reason": "輪が回れば粉ひきの手が浮く"},
+  {"id": "L1601", "against": "道具の得意な人に仕事が寄る", "agree": true, "reason": "鎌を直すのはわたしの仕事だし、夏に鎌が足りないと困る"},
+  {"id": "L1602", "against": "板を使いすぎると輪の直しに回らない", "agree": true, "reason": "赤んぼうが雨で濡れないほうがいい"}
+ ],
+ "feeling": "娘の薬が手に入りそうで、少しほっとしている"}

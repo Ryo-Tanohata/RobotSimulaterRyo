@@ -1,0 +1,10 @@
+{"say": [{"to": "みんな", "text": "冬の前に、畑の草取りと蓄えの見まわりをしておこう。わたしは木の実を集めるよ。"}],
+ "job": {"activity": "採集", "place": "camp", "with": [], "why": "採集が一番得意で、冬に備えて食べ物を集めたいから"},
+ "sow": 0, "pick": 20, "plant": 0, "harvest": 0, "eat_goat": 0, "accept": {},
+ "family": {"テナ132": {"activity": "採集", "place": "camp", "why": "採集の腕が高く、食べ物を増やせるから"}, "ヒセ137": {"activity": "採集", "place": "camp", "why": "採集の腕が高く、冬の備えになるから"}, "ラニ140": {"activity": "畑仕事", "place": "camp", "why": "草取りで実りを守るため"}, "ケセ154": {"activity": "畑仕事", "place": "camp", "why": "草取りで実りを守るため"}, "オセ155": {"activity": "狩り", "place": "北林12", "why": "狩りの腕が高く、肉を持ち帰れるから"}},
+ "keep": false,
+ "judge": {"M649": "ゆるす", "M650": "ゆるす", "M651": "ゆるす"}, "feast": false, "leader": null, "trade": {}, "seal": false, "seal_store": false, "demand": null, "share": null, "pay": null, "redeem": null, "pact": [], "help": [], "note": [], "guild": null, "workshop": [], "post": [], "head": null, "sell": [], "notice": null, "order": null, "take": null,
+ "knowledge": [],
+ "proposal": null,
+ "votes": [],
+ "feeling": "冬が近いので、少し気がひきしまる。"}

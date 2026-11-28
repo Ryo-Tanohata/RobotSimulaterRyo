@@ -1,0 +1,7 @@
+{"say": [{"to": "みんな", "text": "秋だ。草の種をたっぷりまいて、夏の刈り入れにそなえよう。冬の前に肉も足しておきたい。"}],
+ "job": {"activity": "畑仕事", "place": "camp", "with": [], "why": "秋にまいた畑の草取りをすれば、夏の実りが増えて蓄えが保てるから"}, "sow": 1000, "pick": 0, "plant": 0, "harvest": 0, "eat_goat": 0, "accept": {"ヒセ178": true}, "family": {"アコ126": {"activity": "畑仕事", "place": "camp", "why": "畑の草取りは人手が多いほど実りが増えるので、いっしょに働く"}}, "keep": false,
+ "judge": {"M649": "ゆるす", "M650": "ゆるす", "M651": "ゆるす"}, "feast": false, "leader": null, "trade": {}, "seal": false, "seal_store": false, "demand": null, "share": null, "pay": null, "redeem": null, "pact": [], "help": [], "note": [], "guild": null, "workshop": [], "post": [], "head": null, "sell": [], "notice": null, "order": null, "take": null,
+ "knowledge": [{"op": "add", "text": "秋に草の種を多くまき、草取りを続けると、夏の蓄えが増える", "because": [], "confidence": 0.7}],
+ "proposal": null,
+ "votes": [],
+ "feeling": "蓄えはたっぷりある。落ち着いて畑を育てよう。"}
