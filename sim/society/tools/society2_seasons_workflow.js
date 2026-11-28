@@ -12,7 +12,8 @@ const ROOT = args.root || '/home/user/RobotSimulaterRyo'
 const PY = args.py || 'python3'
 // DATA はデータの置き場所 (リポジトリからの道。2026-10-24。実験 C の試しの村は args.data = 'sim/society/data_C')。渡さなければ本物の村 'sim/society/data'
 const DATA = args.data || 'sim/society/data'
-const ENV = DATA === 'sim/society/data' ? '' : `SOC_DATA=${ROOT}/${DATA} SOC_DATA_REL=${DATA} `
+// 2026-11-28: 写しの村だけ、args.records === false で記録づくり (records/。人が多いと約 13 GB) を止める (SOC_RECORDS=0)。本物の村では使わない (前と同じ)
+const ENV = DATA === 'sim/society/data' ? '' : `SOC_DATA=${ROOT}/${DATA} SOC_DATA_REL=${DATA} ` + (args.records === false ? 'SOC_RECORDS=0 ' : '')
 const pad = (n) => String(n).padStart(3, '0')
 // 答えるモデル (2026-10-23 本人の決め「代表だけ sonnet/opus」)。季節の答え (家の代表とまとめ役) と、まわりの集落の集まりは sonnet、
 // そのうち名前から決まる約 8 人に 1 人は opus (乱数なし。同じ人はずっと同じモデル)。気持ちだけ答える人と、コマンドを動かす係は haiku。
@@ -35,6 +36,9 @@ function rpf(d, n) {  // 代表でない大人: 気持ちと一言だけ (2026-1
 }
 function rc_(d, n) {  // G7: まわりの集落の集まり (分かれ目の年だけ。答えがなければ step.py が決まりで選ぶ)
   return `Read \`${ROOT}/${DATA}/prompts/day${pad(d)}/council/${n}.md\` and follow its instructions exactly: role-play that settlement's council and produce ONLY the JSON object it asks for. Write that JSON (nothing else) to \`${ROOT}/${DATA}/answers/day${pad(d)}/council/${n}.json\` with the Write tool. You MUST call the Write tool to create that file before replying. Do not read any other files. Reply "done".`
+}
+function ro_(d, n) {  // 2026-11-28 記録と案の係 (写しの村で g7.office があるときだけ。step.py who の OFFICE の行)
+  return `Read \`${ROOT}/${DATA}/prompts/day${pad(d)}/office/${n}.md\` and follow its instructions exactly: role-play that character (the village's records-and-proposals clerk) and produce ONLY the JSON object it asks for. Write that JSON (nothing else) to \`${ROOT}/${DATA}/answers/day${pad(d)}/office/${n}.json\` with the Write tool. You MUST call the Write tool to create that file before replying. Do not read any other files. Reply "done".`
 }
 // 2026-11-17: 季節の歩が 10 分 (Bash の上限) をこえ、回す役が待たずに返して、途中で止まった (写しを 2 本同時に回した 200年のはじめ)。
 // 季節の歩はうしろで動かしてログに書き、終わりの印 (STEPDONE) が出るまで、10 分より短い待ちをくり返す
@@ -74,6 +78,19 @@ for (let k = 0; k < STEPS; k++) {
   const fm = (st || '').match(/FEEL[ \t]*([^\n`]*)/), feel = fm ? fm[1].trim().split(/\s+/).filter(Boolean) : []
   const council = cm ? cm[1].trim().split(/\s+/).filter(Boolean) : []
   if (meet && !names.length) return { stopped: d, why: 'no adults', log: log_ }
+  // 2026-11-28 記録と案の係 (sim/society/office.py。写しの村で g7.office があるときだけ、step.py who が「OFFICE <係>」の行を出す)。
+  // 本物の村では、この行は出ないので、ここは何もしない (前と同じ動き)。係の答え (1 回やり直す) → step.py office_read (案を掟の案に入れ、お題を書き直す) → 集まりの答え
+  const om = meet ? (st || '').match(/^OFFICE[ \t]+(\S+)/m) : null
+  if (om) {
+    const on_ = om[1]
+    for (let t = 0; t < 2; t++) {
+      const lo = await agent(runner(`mkdir -p ${ROOT}/${DATA}/answers/day${pad(d)}/office && ls ${ROOT}/${DATA}/answers/day${pad(d)}/office/`), { label: `d${d} check (係)`, model: 'haiku', phase: 'Seasons' })
+      if ((lo || '').includes(`${on_}.json`)) break
+      await agent(ro_(d, on_) + (t ? ' ' : ''), { label: `d${d} 係 ${on_} (${repModel(on_)})${t ? ' retry' : ''}`, model: repModel(on_), phase: 'Seasons' })
+    }
+    const rd = await agent(runner(`cd ${ROOT}/sim/society && ${ENV}PYTHONUTF8=1 PYTHONIOENCODING=utf-8 ${PY} step.py office_read`), { label: `d${d} 係の案を読む`, model: 'haiku', phase: 'Seasons' })
+    log_.push({ day: d, office: (rd || '').slice(0, 800) })
+  }
   if (meet) {  // 答える歩 (season は毎回。year は MEET のある歩だけ)
     const pre = await agent(runner(`mkdir -p ${ROOT}/${DATA}/answers/day${pad(d)}/season ${ROOT}/${DATA}/answers/day${pad(d)}/feeling && ls ${ROOT}/${DATA}/answers/day${pad(d)}/season/ && echo FEELING: && ls ${ROOT}/${DATA}/answers/day${pad(d)}/feeling/`), { label: `d${d} have`, model: 'haiku', phase: 'Seasons' })
     const [preS, preF] = (pre || '').split('FEELING:')

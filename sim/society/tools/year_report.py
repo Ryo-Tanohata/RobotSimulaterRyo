@@ -466,6 +466,52 @@ def i4_part(st, y):
             "used": (g["used"].get(str(y)) or {}), "learning": len(g["kids"])}
 
 
+def office_part(st, y):
+    """2026-11-28 記録と案の係 (写しの村で g7.office があるときだけ。本物の村の年報には出ない): この年に出た案・採否・その後。
+    確か = state から数えた事実 (案・票・採否・書きつけの数)。説 = 読み方 (案が効いたかもしれない、など。数のくらべだけでは言えない)。
+    わかっていない = 数からは分からないこと (案がなくても同じだったか)"""
+    import office as OF
+    o = _g7(st).get(OF.KEY)
+    if not o:
+        return None
+    rows = OF.year_rows(o, y)
+    s = OF.summary(o)
+    book = o["book"].get(str(y))
+    terms = [c for c in o.get("clerks", []) if c["from"] <= y * YEAR + YEAR - 1 and (c.get("to") is None or c["to"] >= y * YEAR - 1)]
+    return {"rows": rows, "sum": s, "book": OF.book_line(book) if book else None, "note": o["notes"].get(str(y)),
+            "troubles": o["troubles"].get(str(y)) or [], "clerks": terms,
+            "missed": [m for m in o.get("missed", []) if (m["day"] + 1) // YEAR == y]}
+
+
+def office_html(q, w):
+    """記録と案の係の節 (q = office_part)"""
+    w('<section class="card"><h2>係の案・採否・その後</h2>')
+    w('<p class="note">記録と案の係は、村の読み書きできる大人が受け持つ役です。掟と毎年の出来事を書きつけ、困りごとを拾い、書きつけをもとに案を年の集まりに出します。'
+      '決めるのは集まり (今までの掟と同じ、大人の半分をこえる賛成) で、係は命じたり取り立てたりしません。</p>')
+    who = "・".join(f"{c['name']} ({c.get('house') or '家なし'})" for c in q["clerks"]) or "いない"
+    s = q["sum"]
+    w(f'<p><b>確か</b> (記録から数えたこと)</p><ul class="note"><li>この年の係: {e(who)}</li>'
+      f'<li>これまでに集まりに出た係の案 {s["props"]} つ・決まった {s["adopted"]} つ'
+      + (f" (採用の割合 {round(s['rate'] * 100)}%)" if s["rate"] is not None else "") + f'・根拠 (書きつけの番号) がなくて出さなかった案 {s["no_ground"]} つ</li>'
+      + (f'<li>この年の書きつけ: {e(q["book"][2:])}</li>' if q["book"] else "")
+      + (f'<li>係の一言: 「{e(q["note"])}」</li>' if q["note"] else "")
+      + (f'<li>係が拾った困りごと: {e(" / ".join(q["troubles"]))}</li>' if q["troubles"] else "")
+      + "".join(f'<li>係の答えを集まりの前に読めなかった ({e(yd(m["day"]))}。{e(m["why"])})</li>' for m in q["missed"]) + "</ul>")
+    if q["rows"]:
+        w('<table><tr><td>案</td><td>採否 (答えた代表の賛成・反対)</td><td>その後 (書きつけの数。前の年→この年)</td></tr>')
+        for r in q["rows"]:
+            w(f"<tr><td>[{e(r['law'] or '-')}] {e(r['text'])}<br><span class='note'>{e(r['topic'])}。わけ: {e(r['why'] or '-')}。もと: {e('・'.join(r['because']) or 'なし')}</span></td>"
+              f"<td>{e(r['status'])}" + (f" ({r.get('yes', 0)}・{r.get('no', 0)})" if r["status"] in ("採用", "取り下げ") else "") + "</td>"
+              f"<td>{e((r.get('after') or '-').replace('その後: ', ''))}</td></tr>")
+        w("</table>")
+    else:
+        w('<p class="note">この年の集まりに出た係の案はない。</p>')
+    w('<p><b>説</b> (読み方。たしかめていない)</p><ul class="note"><li>決まった案のあとで数が良くなっていれば、案が役に立ったのかもしれない。'
+      'ただし、同じ年の天気・病・人の数でも数は動く。係のいない写しの村 (くらべる村) と並べて読む。</li></ul>')
+    w('<p><b>わかっていない</b></p><ul class="note"><li>案がなくても同じことが起きたか (1 つの村の 1 年からは分からない)。</li>'
+      '<li>村の人が案の文を読んで、ふだんの仕事を変えたか (答えの文を読まないと分からない)。</li></ul></section>')
+
+
 def p4_part(st, y):
     """Society 3.0 フェーズ 4 (頼み書きと町) の節の中身: 年ごとの p1〜p4 の行・この年の頼み書き・約束の帳・よその家のために働いた家・まき集めと家の倉の石"""
     import p4 as P4
@@ -1977,6 +2023,8 @@ def render(y, D, PP, C, ev, ev_total, T, tokens, decide):
       f'<div class="legend"><i style="background:{S1}"></i>大人<i style="background:{S2}"></i>子ども</div>' + svg_pop(hist))
     w('<p style="margin:12px 0 0"><b>この年の食べ物: 季節の終わりの蓄え</b> <span class="note">(いまの人数で何日分)</span></p>' + svg_store(PP["rows"]))
     w("</section>")
+    if C.get("office"):  # 2026-11-28 記録と案の係 (写しの村で g7.office があるときだけ。本物の村の年報は前と同じ)
+        office_html(C["office"], w)
     # 起きたこと
     w('<section class="card ev"><h2>起きたこと</h2>')
     if ev:
@@ -2041,6 +2089,9 @@ def main(argv=None):
     C = conditions(D, y, phase)
     if a.branches:
         C["branches"] = [x.strip() for x in Path(a.branches).read_text(encoding="utf-8").splitlines() if x.strip()]
+    q = office_part(D["state"], y)  # 記録と案の係 (g7.office がなければ None で、年報は前と同じ)
+    if q:
+        C["office"] = q
     ev, n = pick_events(D, y)
     page = render(y, D, PP, C, ev, n, T, a.tokens, a.decide)
     Path(out).parent.mkdir(parents=True, exist_ok=True)
