@@ -1,0 +1,15 @@
+{"say": [{"to": "みんな", "text": "わしはこの年も、のこ番として川ののこで板をひく。板が増えれば、水の道の泥出しも楽になる。夏のうちに実った畑を刈ってしまおう。"}],
+ "year": {
+  "夏": {"job": {"activity": "水の作業場で働く", "place": "M6", "with": [], "why": "のこ番として、板をひき続ける。夕方に畑も刈る"}, "family": {"ホタ100": {"activity": "畑仕事", "place": "camp", "why": "夏のうちに実った畑を刈らないと落ちるから"}, "オセ115": {"activity": "畑仕事", "place": "camp", "why": "刈り入れを手伝う"}, "セヤ120": {"activity": "畑仕事", "place": "camp", "why": "刈り入れを手伝う"}, "シエ120": {"activity": "畑仕事", "place": "camp", "why": "刈り入れを手伝う"}, "ルタ125": {"activity": "畑仕事", "place": "camp", "why": "刈り入れを手伝う"}}, "pick": 0, "plant": 0, "harvest": 60, "eat_goat": 0},
+  "秋": {"job": {"activity": "水の作業場で働く", "place": "M6", "with": [], "why": "のこ番を続け、板をためる"}, "family": {"ホタ100": {"activity": "水の道を掘る", "place": "camp", "why": "水の道の泥がたまっているので掘る"}, "オセ115": {"activity": "畑仕事", "place": "camp", "why": "まいた畑の草取り"}, "セヤ120": {"activity": "畑仕事", "place": "camp", "why": "まいた畑の草取り"}, "シエ120": {"activity": "畑仕事", "place": "camp", "why": "まいた畑の草取り"}}, "pick": 0, "plant": 0, "harvest": 0, "eat_goat": 0, "sow": 1000},
+  "冬": {"job": {"activity": "水の作業場で働く", "place": "M6", "with": [], "why": "冬も板をひく"}, "family": {"ホタ100": {"activity": "水の道を掘る", "place": "camp", "why": "水の道の手入れ"}, "オセ115": {"activity": "畑仕事", "place": "camp", "why": "冬の草取りで実りを増やす"}, "セヤ120": {"activity": "畑仕事", "place": "camp", "why": "冬の草取り"}, "シエ120": {"activity": "畑仕事", "place": "camp", "why": "冬の草取り"}}, "pick": 0, "plant": 0, "harvest": 0, "eat_goat": 0},
+  "春": {"job": {"activity": "水の作業場で働く", "place": "M6", "with": [], "why": "春も板をひく"}, "family": {"ホタ100": {"activity": "水の道を掘る", "place": "camp", "why": "水の道の手入れ"}, "オセ115": {"activity": "畑仕事", "place": "camp", "why": "春の草取り"}, "セヤ120": {"activity": "畑仕事", "place": "camp", "why": "春の草取り"}, "シエ120": {"activity": "畑仕事", "place": "camp", "why": "春の草取り"}}, "pick": 0, "plant": 0, "harvest": 0, "eat_goat": 3}},
+ "keep": false, "seal": false, "seal_store": [],
+ "accept_rule": {"よその群れ": null, "ほかの村から": null},
+ "judge": {"M651": "ゆるす"}, "judge_rule": null, "feast": [], "leader": null,
+ "trade_rule": {"交換": null, "貸して": null, "max": null, "not": [], "利子": 0}, "demand": null, "share": null, "pay": null, "redeem": null, "market": {"give": {}, "take": [], "pay": null}, "market_day": null, "coin_rate": null, "pact": [], "help": [], "note": [], "guild": null, "workshop": [], "post": [], "head": null, "sell": [], "notice": null, "order": null, "take": null,
+ "knowledge": [{"op": "add", "text": "ヤギは草が足りず増えすぎている。春に何頭かつぶして肉にして減らすのがよい", "because": [9205019], "confidence": 0.7}],
+ "proposal": null,
+ "votes": [{"id": "L1609", "against": "", "agree": true, "reason": "水の道の泥を出し、板も使えるので賛成"}, {"id": "L1610", "against": "", "agree": true, "reason": "刈った量を書いておけばもめごとが減る"}, {"id": "L1612", "against": "罰が重いかもしれない", "agree": false, "reason": "罰つきは慎重にしたい"}, {"id": "L1614", "against": "", "agree": true, "reason": "ヤギが増えすぎず世話も行き届く"}, {"id": "L1615", "against": "", "agree": true, "reason": "水の道と草取りの両方が進む"}, {"id": "L1618", "against": "", "agree": true, "reason": "刈る前に決めておけば争いにならない"}],
+ "year_name": "のこ板の年",
+ "feeling": "蓄えはたっぷりある。今年も静かに板をひいて過ごしたい。"}
