@@ -1,0 +1,15 @@
+{"say": [{"to": "みんな", "text": "夏の畑は刈らないと落ちる。おれは夏は刈り、そのあとは林で肉をとる。"}],
+ "year": {
+  "夏": {"job": {"activity": "畑仕事", "place": "camp", "with": [], "why": "実った畑は夏のうちに刈らないと落ちるから、まず刈り入れを急ぐ。"}, "family": {"ホタ108": {"activity": "畑仕事", "place": "camp", "why": "夏の刈り入れに手が要る。ふたりで刈れば落ちる分が減る。"}}, "pick": 0, "plant": 0, "harvest": 60, "eat_goat": 0},
+  "秋": {"job": {"activity": "狩り", "place": "北林12", "with": [], "why": "狩りの腕には自信がある。林で肉をとって冬にそなえる。"}, "family": {"ホタ108": {"activity": "狩り", "place": "東林12", "why": "狩りが上手なので、近い林で肉をとってもらう。"}}, "pick": 0, "plant": 0, "harvest": 0, "eat_goat": 0, "sow": 1000},
+  "冬": {"job": {"activity": "狩り", "place": "南林12", "with": [], "why": "冬は木の実も種も実らない。魚やけものは冬もいるので肉をとる。"}, "family": {"ホタ108": {"activity": "狩り", "place": "東林12", "why": "冬も狩りで肉を足す。"}}, "pick": 0, "plant": 0, "harvest": 0, "eat_goat": 0},
+  "春": {"job": {"activity": "狩り", "place": "北林12", "with": [], "why": "春も林で肉をとり、蓄えを助ける。"}, "family": {"ホタ108": {"activity": "狩り", "place": "東林12", "why": "春も狩りで肉をとる。"}}, "pick": 0, "plant": 0, "harvest": 0, "eat_goat": 0}},
+ "keep": false, "seal": false, "seal_store": [],
+ "accept": {"ナセ180": true}, "accept_rule": {"よその群れ": null, "ほかの村から": null},
+ "judge": {"M654": "ゆるす"}, "judge_rule": null, "feast": [], "leader": null,
+ "trade": {"T1571": false, "T1572": "村"}, "trade_rule": {"交換": null, "貸して": null, "max": null, "not": [], "利子": 0}, "demand": null, "share": null, "pay": null, "redeem": null, "market": null, "market_day": null, "coin_rate": null, "pact": [], "help": [], "note": [], "guild": null, "workshop": [], "post": [], "head": null, "sell": [], "notice": null, "order": null, "take": null,
+ "knowledge": [{"op": "add", "text": "夏のはじめ、蓄えの草の種はたっぷりあり畑も実っている。夏のうちに刈り入れ、そのあとは林で狩りをする。", "because": [9339740], "confidence": 0.6}],
+ "proposal": null,
+ "votes": [],
+ "year_name": "刈り入れと狩りの年",
+ "feeling": "体はよく動く。林に行きたい。"}
