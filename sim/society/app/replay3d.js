@@ -499,13 +499,16 @@
     });
   }
 
+  // 描く家の幅 (目盛)。zones (G5 の動画から。docs/society_phase/settlement_layout.md 4.5 の 2) のときは 1.6 目盛までにして、家どうし・家と囲いがくっつきにくくする
+  function houseW(D, size) { const w = 0.9 + Math.sqrt(Math.max(size || 0, 20)) / 5; return D && D.zones3d ? Math.min(1.6, w) : w; }
+  window.houseW3d = houseW;
   // その日の家族の住まい: 建てかけは低い壁、できたら広さに合わせた大きさ (20 m² → 1.8 マス幅)
   function housesOn(day) {
     for (const H of S.W.houses) {
       const v = houseAt(S.D, H.v.household, day);
       H.g.visible = !!v;
       if (!v) continue;
-      const w = 0.9 + Math.sqrt(Math.max(v.size, 20)) / 5, d = w * 0.75, h = v.built ? 0.9 : 0.35;
+      const w = houseW(S.D, v.size), d = w * 0.75, h = v.built ? 0.9 : 0.35;
       H.wall.visible = true; H.wall.scale.set(w, h, d); H.wall.position.y = h / 2;  // 家づくりの見せ方 (houseGrowth) が前の日に消した壁を、毎コマもどす
       H.roof.visible = v.built; H.roof.scale.set(w + 0.2, 1, d + 0.2); H.roof.position.y = h + 0.06;
       H.stove.visible = v.built && H.stoveDay !== null && H.stoveDay <= day; H.stove.position.set(w * 0.3, h + 0.3, d * 0.25);

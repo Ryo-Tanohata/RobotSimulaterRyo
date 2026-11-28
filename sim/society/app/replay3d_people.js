@@ -62,7 +62,7 @@
     if (!M.opts2.houseBuild || !M.world) return [];
     return (M.world.houses || []).filter((H) => H.at && H.v.start <= P.day && !(H.v.left != null && H.v.left <= P.day)).map((H) => {
       const done = H.v.built != null && H.v.built <= P.day, size = done ? ((H.v.sizes || []).filter((x) => x[0] <= P.day).pop() || [0, 20])[1] : 20;
-      return { home: H.v.household, c: { x: H.at.x + 0.5, y: H.at.y + 0.5 }, w: 0.9 + Math.sqrt(Math.max(size, 20)) / 5, built: done };
+      return { home: H.v.household, c: { x: H.at.x + 0.5, y: H.at.y + 0.5 }, w: window.houseW3d(M.D, size), built: done };
     });
   }
   // 家の倉 (記録: 季節ごとの家の蓄え records/season_household の store。make_video の SLIM が D.stores に入れる)。その日に蓄えのある家だけ、家の北に高床の倉を描きそえる
@@ -73,7 +73,8 @@
   const granaryAt = (h) => ({ x: h.c.x, y: h.c.y - (h.w * 0.375 + 0.95) });
   // ヤギの囲いのまん中 (描きそえ)。キャンプの南東。houseBuild (G4V から) のときは、家族の家にかからない所へずらす (2026-11-27 本人「家がヤギの囲いにかかっている」)
   function penSpot(P, R) {
-    const D = M.D, fire = { x: D.camp.x + 0.5, y: D.camp.y + 0.5 }, base = { x: fire.x + 4.5, y: fire.y + 4.0 };
+    // zones (G5 の動画から): 村の囲いは、家の輪 (焚き火から 5〜9 マス) の外の南東 11 マスほど (settlement_layout.md 4.1 の F 区・4.5 の 1)
+    const D = M.D, fire = { x: D.camp.x + 0.5, y: D.camp.y + 0.5 }, base = D.zones3d ? { x: fire.x + 7.8, y: fire.y + 7.8 } : { x: fire.x + 4.5, y: fire.y + 4.0 };
     if (!M.opts2.houseBuild || !M.world) return base;
     const hs = (M.world.houses || []).filter((H) => H.at && H.v.start <= P.day && !(H.v.left != null && H.v.left <= P.day)).map((H) => ({ x: H.at.x + 0.5, y: H.at.y + 0.5, r: 1.5 }));
     if (M.world.hutDay !== null && P.day >= M.world.hutDay - 3) hs.push({ x: fire.x - 3.2, y: fire.y - 2.2, r: 2.0 });
@@ -887,6 +888,7 @@
       return Object.keys(got);
     },
     init(ctx) {  // Replay3D.setPeople から呼ばれる
+      if (this.opts.zones) ctx.D.zones3d = true;  // 区分けの置き方 (G5 の動画から)。replay3d.js の家の幅も見る
       M = { ...ctx, people: {}, opts2: this.opts, plants: new Map(), plantG: null, plantP: null, lighter: new Map(), fireAt: new Map(), bundles: {}, props: new Map(),
         kin: Object.fromEntries((ctx.D.people || []).map((q) => [q.name, { born: q.born_day, mother: q.mother }])) };
       if (this.opts.noPlants) { const pm = ctx.scene.getObjectByName("plants"); if (pm) pm.visible = false; }
