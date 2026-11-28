@@ -1,0 +1,19 @@
+{"say": [{"to": "みんな", "text": "ヤギは世話の手が足りなくて 25 頭もいなくなったよ。いまは 118 頭で草の分より少ない。つぶす話はやめて、世話する人をふやそう。うちからも一人出すよ。"}, {"to": "セヤ119", "text": "秋は家から一人、水の道の泥出しだね。あんたに頼むよ。わたしは畑の草取りに回る。"}],
+ "job": {"activity": "畑仕事", "place": "camp", "with": [], "why": "秋にまいた畑は草取りをすると次の夏の実りが増えるから"}, "sow": 1000, "pick": 0, "plant": 0, "harvest": 0, "eat_goat": 0,
+ "family": {"セヤ119": {"activity": "水の道を掘る", "place": "camp", "why": "秋は家ごとに一人、水の道の泥を出す約束だから"}, "ソナ120": {"activity": "畑仕事", "place": "camp", "why": "まく畑が広いので草取りの手がいる"}, "テナ121": {"activity": "水の作業場で働く", "place": "M6", "why": "板があると水の道の手入れが半分ですむ"}, "ハソ141": {"activity": "水の作業場で働く", "place": "M6", "why": "テナ121と同じ日にのこをひいて板をふやすため"}, "ルタ144": {"activity": "ヤギの世話", "place": "camp", "why": "世話の手が足りずヤギがいなくなったから"}, "ヒセ154": {"activity": "畑仕事", "place": "camp", "why": "若いので草取りで畑の手伝いをする"}, "オネ154": {"activity": "畑仕事", "place": "camp", "why": "はじめの日に知らせを書き、あとは草取りをする"}}, "keep": true,
+ "judge": {"M655": "ゆるす", "M656": "ゆるす", "M657": "ゆるす"}, "feast": false, "leader": "ヒセ89", "trade": {"T1573": "村"}, "seal": false, "seal_store": false, "demand": null, "share": null, "pay": null, "redeem": null, "pact": [], "help": [], "note": [], "guild": null, "workshop": [], "post": [], "head": null, "sell": [], "notice": "ヤギは118頭で草の分より少ない。つぶさず、世話の手をふやそう", "order": null, "take": null,
+ "knowledge": [{"op": "add", "text": "世話をする人が少ないと、飼っているヤギがいなくなる。この前は 25 頭いなくなった", "because": [9389510], "confidence": 0.9}, {"op": "add", "text": "いまヤギは 118 頭で、草で養える 140 頭より少ない。よその村のヤギを少し受けても草は足りる", "because": [9389510], "confidence": 0.7}],
+ "proposal": {"text": "ヤギが草で養える数より少ないあいだは、ヤギをつぶさず、ヤギ 40 頭ごとに大人一人がかならず世話をしよう。", "because": [9389510], "penalty": null, "tax": null, "rate": null, "market_day": null},
+ "votes": [
+  {"id": "L1662", "against": "ヤギはもう118頭で草の分より少ない。40頭つぶすとへりすぎる", "agree": false, "reason": "数が変わったので今は合わない"},
+  {"id": "L1663", "against": "道具の得意な人の手がとられる", "agree": true, "reason": "鎌がすぐ直れば刈り入れが止まらない"},
+  {"id": "L1664", "against": "板に書くのは手間がかかる", "agree": true, "reason": "畑と水の道の両方が守れる"},
+  {"id": "L1665", "against": "つぶす数が決まっていない", "agree": true, "reason": "こえているあいだだけの決まりだから"},
+  {"id": "L1666", "against": "鎌直しはヤギと別の話だ", "agree": true, "reason": "こえるあいだだけで、鎌も回るからよい"},
+  {"id": "L1667", "against": "ヤギはもう草の分より少ない。40頭つぶすのは多すぎる", "agree": false, "reason": "今の数に合っていない"},
+  {"id": "L1668", "against": "決まりが多くて覚えにくい", "agree": true, "reason": "刈る前に倉を書けばもめごとがへる"},
+  {"id": "L1669", "against": "家ごとに一頭ずつだと多くなりすぎるかもしれない", "agree": true, "reason": "こえているあいだだけだから"},
+  {"id": "L1670", "against": "長く待った家が損をする", "agree": true, "reason": "少しの量でいつまでももめるのはよくない"},
+  {"id": "L1671", "against": "休みたい人もいる", "agree": true, "reason": "手を遊ばせず、石と水の道が進む"}
+ ],
+ "feeling": "ヤギがいなくなったのがくやしい。今年は手をそろえて立て直すよ。"}

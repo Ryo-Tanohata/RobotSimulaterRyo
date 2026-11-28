@@ -1,0 +1,12 @@
+{"say": [{"to": "みんな", "text": "秋じゃ。畑に種をまいて、冬にそなえよう。わしは体が動くうちは外で木の実を集めるぞ。"}],
+ "job": {"activity": "採集", "place": "camp", "with": [], "why": "腕に自信があり、冬の前に食べ物を多く集めたいから"},
+ "sow": 1000, "pick": 40, "plant": 0, "harvest": 0, "eat_goat": 0,
+ "family": {"キオ132": {"activity": "畑仕事", "place": "camp", "why": "畑の草取りが足りないと実りが減るので手伝う"}},
+ "keep": false,
+ "judge": {"M655": "ゆるす", "M656": "ゆるす", "M657": "ゆるす"},
+ "feast": false, "leader": null, "trade": {"T1573": false}, "seal": false, "seal_store": false,
+ "demand": null, "share": null, "pay": null, "redeem": null, "pact": [], "help": [], "note": [], "guild": null, "workshop": [], "post": [], "head": null, "sell": [], "notice": null, "order": null, "take": null,
+ "knowledge": [],
+ "proposal": null,
+ "votes": [],
+ "mood": "元気で、冬にそなえる気持ちがある"}

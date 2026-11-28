@@ -1,0 +1,23 @@
+{"say": [{"to": "みんな", "text": "ヤギが多すぎる。よその村のヤギはことわれ。わたしは今季も M26 でのこをひく。"}],
+ "job": {"activity": "水の作業場で働く", "place": "M26", "with": [], "why": "のこ番として板をひくのが自分の役目で、慣れた仕事だから続ける"},
+ "sow": 1000, "pick": 20, "plant": 1, "harvest": 0, "eat_goat": 0,
+ "family": {
+  "キオ117": {"activity": "水の作業場で働く", "place": "M26", "why": "板がたまると水の道の手入れが早く進む"},
+  "ムイ125": {"activity": "水の作業場で働く", "place": "M26", "why": "八人そろうと板が多くひける"},
+  "ソワ139": {"activity": "水の道を掘る", "place": "camp", "why": "水の道の手入れが一万人日も残っている"},
+  "オネ141": {"activity": "水の作業場で働く", "place": "M26", "why": "のこの人数をそろえる"},
+  "ナセ151": {"activity": "水の作業場で働く", "place": "M26", "why": "若い力で板をひく"},
+  "トナ153": {"activity": "燃える石を掘る", "place": "北丘12", "why": "小さい子の薬と家のために燃える石がほしい"}
+ },
+ "keep": false,
+ "judge": {"M655": "ゆるす", "M656": "ゆるす"},
+ "feast": false, "leader": null, "trade": {"T1573": false}, "seal": false, "seal_store": false, "demand": null, "share": null, "pay": null, "redeem": null, "pact": [], "help": [], "note": [], "guild": null, "workshop": [], "post": [], "head": null, "sell": [], "notice": null, "order": null, "take": null,
+ "knowledge": [{"op": "add", "text": "秋のはじめに草の種をまき、水ののこは同じ日に八人そろうと板がたくさんひける。", "because": [9387486], "confidence": 0.7}],
+ "proposal": null,
+ "votes": [
+  {"id": "L1656", "against": "", "agree": true, "reason": "ヤギが草の分をこえているので減らすのがよい"},
+  {"id": "L1662", "against": "", "agree": true, "reason": "ヤギが多すぎて草が足りなくなる"},
+  {"id": "L1664", "against": "", "agree": true, "reason": "水の道の手入れがまだ多く残っている"},
+  {"id": "L1671", "against": "", "agree": true, "reason": "手を遊ばせないほうがよい"}
+ ],
+ "feeling": "体はまだ動く。のこをひいて板が積み上がるのが気持ちよい。"}

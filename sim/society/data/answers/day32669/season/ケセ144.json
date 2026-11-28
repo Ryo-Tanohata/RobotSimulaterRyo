@@ -1,0 +1,8 @@
+{"say": [{"to": "みんな", "text": "秋のはじめだね。蓄えの種を畑にまいて、冬まで草取りを忘れずにやろう。わたしは水の道の手入れにまわるよ。"}],
+ "job": {"activity": "水の道を掘る", "place": "camp", "with": [], "why": "水の道は泥でうまっていて手入れがまだ多く残っている。畑に水が届けば実りが守れるから。"}, "sow": 1000, "pick": 0, "plant": 0, "harvest": 0, "eat_goat": 0,
+ "family": {"シエ144": {"activity": "畑仕事", "place": "camp", "why": "秋にまいた畑は冬まで草取りをすると次の夏の実りが増えるから。"}, "ソナ156": {"activity": "水の道を掘る", "place": "camp", "why": "若くて力があるので、水の道の手入れを進めたいから。"}, "ホミ158": {"activity": "畑仕事", "place": "camp", "why": "畑の草取りの人手が足りなくならないように。"}}, "keep": false,
+ "judge": {"M655": "ゆるす", "M656": "ゆるす", "M657": "ゆるす"}, "feast": false, "leader": null, "trade": {}, "seal": false, "seal_store": false, "demand": null, "share": null, "pay": null, "redeem": null, "pact": [], "help": [], "note": [], "guild": null, "workshop": [], "post": [], "head": null, "sell": [], "notice": null, "order": null, "take": null,
+ "knowledge": [{"op": "add", "text": "秋に蓄えの草の種をまき、冬まで草取りをすると、次の夏の実りが増える。水の道の手入れも大事だ。", "because": [9339897], "confidence": 0.7}],
+ "proposal": null,
+ "votes": [{"id": "L0", "against": "", "agree": true, "reason": "夜はザガが出るので、この決まりは守ったほうが安全だから。"}],
+ "feeling": "蓄えは多くて安心。冬に向けて畑と水の道を整えたい。"}

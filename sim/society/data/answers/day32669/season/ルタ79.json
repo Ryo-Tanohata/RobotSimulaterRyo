@@ -1,0 +1,12 @@
+{"say": [{"to": "みんな", "text": "木の実も蓄えもたっぷりある。わしは土器を焼いて、冬にそなえよう。"}],
+ "job": {"activity": "土器づくり", "place": "camp", "with": [], "why": "土器の腕がいちばん高く、蓄えの草の種を虫から守る器がいつも要るから"},
+ "sow": 0, "pick": 0, "plant": 0, "harvest": 0, "eat_goat": 0,
+ "family": {"ルタ82": {"activity": "採集", "place": "camp", "why": "木の実と食べ物を家に集めておくため"}, "ムイ96": {"activity": "採集", "place": "camp", "why": "冬にそなえて食べ物を増やすため"}},
+ "keep": false,
+ "judge": {"M655": "ゆるす", "M656": "ゆるす", "M657": "ゆるす"},
+ "feast": false, "leader": null, "trade": {"T1573": false}, "seal_store": false,
+ "demand": null, "share": null, "pay": null, "redeem": null, "pact": [], "help": [], "note": [], "guild": null, "workshop": [], "post": [], "head": null, "sell": [], "notice": null, "order": null, "take": null,
+ "knowledge": [],
+ "proposal": null,
+ "votes": [{"id": "L0", "against": "", "agree": true, "reason": "夜はザガが出て危ないので、今までどおり守るのがよい"}],
+ "feeling": "蓄えが多くて安心だ。静かに土器をこねたい。"}

@@ -1,0 +1,20 @@
+{"say": [{"to": "みんな", "text": "うちの倉の燃える石で、町の頼み181を受けるね。ルタ180が生まれたばかりだから、冬の前に薬をそろえたいの。秋は水の道の泥出しにも出るよ。"}, {"to": "みんな", "text": "ヤギは今118頭で草の分より少ないけど、世話の手が足りなくて25頭もいなくなったよ。手のあく人は時々ヤギも見てあげて。"}],
+ "job": {"activity": "水の道を掘る", "place": "camp", "with": [], "why": "去年は泥出しが足りず畑に水が来なくなった。秋は家ごとに一人、うちはわたしが出る"}, "sow": 1000, "pick": 0, "plant": 0, "harvest": 0, "eat_goat": 0, "keep": true,
+ "judge": {"M655": "ゆるす", "M656": "ゆるす", "M657": "ゆるす"}, "feast": false, "leader": "ヒセ89", "trade": {"T1573": "村"}, "seal": false, "seal_store": false, "demand": null, "share": null, "pay": null, "redeem": null, "pact": [], "help": [], "note": [], "guild": null, "workshop": [], "post": [], "head": null, "sell": [], "notice": "秋は家ごとに一人、水の道の泥出しへ。ヤギの世話の手も足りないよ", "order": null, "take": {"頼み": 181, "人": ["リセ147"]},
+ "knowledge": [{"op": "add", "text": "ヤギは今118頭で草の分約140頭より少ないのに、世話をする人が少なくて25頭がいなくなった。ヤギは数より世話の手が大事", "because": [9389510], "confidence": 0.8}, {"op": "add", "text": "町の頼み181は燃える石2500kgで子の薬4包み。うちの倉の2900kgで足りるので、すぐ渡してルタ180とアコ173の薬にできる", "because": [9389513], "confidence": 0.8}],
+ "proposal": {"text": "ヤギが草の分より少ないあいだは、家ごとに順番で一人がヤギの世話に出よう。世話の手が足りずにヤギがいなくなるのを防ぐため。", "because": [9389510], "penalty": {"for": "ヤギ", "pay": 0}, "tax": null, "rate": null, "market_day": null},
+ "votes": [
+  {"id": "L1651", "against": "掘る手が泥出しから減るかもしれない", "agree": true, "reason": "泥出しと子の薬の両方が大事だから"},
+  {"id": "L1652", "against": "半分ずつ分けると刈った家が損をする", "agree": true, "reason": "もめごとをくり返さないため"},
+  {"id": "L1653", "against": "土器づくりの手がとられる", "agree": true, "reason": "種が傷むのを減らせる"},
+  {"id": "L1654", "against": "今ヤギは118頭で草の分より少ない", "agree": false, "reason": "今はこえていないし、つぶすより世話が要る"},
+  {"id": "L1655", "against": "掘る手が足りないかもしれない", "agree": true, "reason": "小さい子がたくさん亡くなっているから"},
+  {"id": "L1658", "against": "特にない", "agree": true, "reason": "あまった薬を赤んぼうの家へ回せる"},
+  {"id": "L1661", "against": "特にない", "agree": true, "reason": "手当てで小さい子を守りたい"},
+  {"id": "L1662", "against": "今は118頭で、40頭もつぶすと減りすぎる", "agree": false, "reason": "もう草の分より少ないから"},
+  {"id": "L1667", "against": "今は118頭で、40頭もつぶすと減りすぎる", "agree": false, "reason": "もう草の分より少ないから"},
+  {"id": "L1668", "against": "特にない", "agree": true, "reason": "畑も水の道も守れる"},
+  {"id": "L1670", "against": "言い出した家が損をすることもある", "agree": true, "reason": "小さなもめごとで村が割れないように"},
+  {"id": "L1671", "against": "特にない", "agree": true, "reason": "休む人の手を泥出しや石掘りに回せる"}
+ ],
+ "feeling": "ルタ180の薬がそろいそうで、少しほっとしている"}

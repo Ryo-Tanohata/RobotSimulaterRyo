@@ -1,0 +1,12 @@
+{"say": [{"to": "みんな", "text": "冬が来る前に、壺のふたをもう一度見てまわるよ。合わないふたがあったら、わたしのところへ持ってきてね。"}, {"to": "アコ140", "text": "キサ177がまだ小さいから、うちの倉の燃える石で町の頼みを受けて、子の薬をそろえておこうね。"}],
+ "job": {"activity": "土器づくり", "place": "camp", "with": [], "why": "蓄えの種が壺の中でも傷むので、ふたの合う壺を焼き直し続けたい"},
+ "sow": 1000, "pick": 0, "plant": 0, "harvest": 0, "eat_goat": 0,
+ "family": {"アコ140": {"activity": "畑仕事", "place": "camp", "why": "まいた畑の草取りをして、夏の実りを増やすため"}, "ケナ145": {"activity": "畑仕事", "place": "camp", "why": "まいた畑の草取りを手分けしてするため"}, "ケセ159": {"activity": "水の道を掘る", "place": "camp", "why": "家ごとに一人、水の道の泥出しをする決まりなので"}},
+ "keep": false,
+ "judge": {"M655": "ゆるす", "M656": "ゆるす", "M657": "ゆるす"},
+ "feast": false, "leader": "ヒセ89", "trade": {"T1573": false}, "seal": false, "seal_store": false, "demand": null, "share": null, "pay": null, "redeem": null, "pact": [], "help": [], "note": [], "guild": null, "workshop": [], "post": [], "head": null, "sell": [], "notice": "合わない壺のふたは冬のうちにリセ118へ。焼き直して種を守ろう", "order": null,
+ "take": {"頼み": 181, "人": ["リセ118"]},
+ "knowledge": [{"op": "add", "text": "町の頼み181は燃える石2500kgで子の薬4包み。うちの倉の3000kgですぐ渡せる", "because": [], "confidence": 0.7}, {"op": "add", "text": "前の季節も世話の人が少なく、ヤギが25頭いなくなった。ヤギを出す申し出は受けないほうがよい", "because": [9389510], "confidence": 0.8}, {"op": "add", "text": "前の季節も蓄えの種が約22万つかみ傷んだ。壺のふたを見て焼き直すのが大事", "because": [9389526], "confidence": 0.8}],
+ "proposal": null,
+ "votes": [{"id": "L1653", "against": "土器の得意な人の手が畑から離れる", "agree": true, "reason": "種が傷むのを減らせるから"}, {"id": "L1661", "against": "掘る人の手がほかの仕事から減る", "agree": true, "reason": "小さい子が病で亡くなるのを減らしたい"}, {"id": "L1662", "against": "つぶしすぎると乳が減る", "agree": true, "reason": "ヤギが草の分をこえるとやせていなくなるから"}, {"id": "L1670", "against": "ゆるすと損をした家が不満を残す", "agree": true, "reason": "板に書けばもめごとが減り、古いものは早く終われる"}, {"id": "L1671", "against": "休みたい人もいる", "agree": true, "reason": "手を遊ばせず、燃える石や水の道に回せるから"}],
+ "feeling": "壺を焼きながら、小さい子たちが冬をこせるよう祈っている"}

@@ -1,0 +1,22 @@
+{"say": [{"to": "みんな", "text": "蓄えは500日分近くある。秋のうちに畑に種をまいて、あとは水の道の手入れに力を回そう。"}],
+ "job": {"activity": "水の道を掘る", "place": "camp", "with": [], "why": "水の道の手入れがまだ大量に残っていて、蓄えにも余裕があるので続ける"},
+ "sow": 600, "pick": 0, "plant": 0, "harvest": 0, "eat_goat": 0,
+ "family": {
+  "ロワ127": {"activity": "水の道を掘る", "place": "camp", "why": "力のある働き手なので水の道の手入れに回す"},
+  "ロワ129": {"activity": "水の道を掘る", "place": "camp", "why": "力のある働き手なので水の道の手入れに回す"},
+  "キオ131": {"activity": "畑仕事", "place": "camp", "why": "秋にまいた畑の草取りで来年の実りを増やす"},
+  "ホタ136": {"activity": "畑仕事", "place": "camp", "why": "草取りをして実りを守る"},
+  "ムイ136": {"activity": "ヤギの世話", "place": "camp", "why": "ヤギが世話されないといなくなるので見守る"},
+  "ラニ145": {"activity": "水の道を掘る", "place": "camp", "why": "手入れの残りが多いので手伝う"},
+  "シエ150": {"activity": "畑仕事", "place": "camp", "why": "採集や狩りが苦手なので草取りをする"},
+  "リセ154": {"activity": "ヤギの世話", "place": "camp", "why": "小さい子の世話もしながらできる仕事を選ぶ"},
+  "テナ156": {"activity": "水の道を掘る", "place": "camp", "why": "若くて元気なので水の道を掘る"},
+  "ホタ162": {"activity": "畑仕事", "place": "camp", "why": "子でもできる草取りを手伝う"}
+ },
+ "keep": false,
+ "judge": {"M655": "ゆるす", "M656": "ゆるす", "M657": "ゆるす"},
+ "feast": false, "leader": null, "trade": {}, "seal": false, "seal_store": false, "demand": null, "share": null, "pay": null, "redeem": null, "pact": [], "help": [], "note": [], "guild": null, "workshop": [], "post": [], "head": null, "sell": [], "notice": null, "order": null, "take": null,
+ "knowledge": [{"op": "add", "text": "秋に蓄えの草の種を畑にまくと、夏に数倍になって実る。まいた量を毎年そろえるのがよい", "because": [], "confidence": 0.6}],
+ "proposal": null,
+ "votes": [],
+ "feeling": "蓄えがたっぷりあって落ち着いている。畑と水の道に精を出したい"}
