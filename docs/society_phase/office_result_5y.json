@@ -1,0 +1,423 @@
+[
+ {
+  "run": "O0",
+  "start_day": 32759,
+  "end_day": 33359,
+  "years": [
+   {
+    "done": true,
+    "year": 273,
+    "births": 35,
+    "deaths": 28,
+    "kid_deaths": 12,
+    "store_min_winter": 527,
+    "store_end": 496,
+    "famine": 0,
+    "disputes_new": 3,
+    "disputes_settled": 3,
+    "laws_adopted": 0,
+    "left": 1
+   },
+   {
+    "done": true,
+    "year": 274,
+    "births": 41,
+    "deaths": 36,
+    "kid_deaths": 15,
+    "store_min_winter": 455,
+    "store_end": 424,
+    "famine": 0,
+    "disputes_new": 3,
+    "disputes_settled": 3,
+    "laws_adopted": 0,
+    "left": 1
+   },
+   {
+    "done": true,
+    "year": 275,
+    "births": 37,
+    "deaths": 28,
+    "kid_deaths": 18,
+    "store_min_winter": 400,
+    "store_end": 366,
+    "famine": 0,
+    "disputes_new": 3,
+    "disputes_settled": 3,
+    "laws_adopted": 0,
+    "left": 1
+   },
+   {
+    "done": true,
+    "year": 276,
+    "births": 24,
+    "deaths": 38,
+    "kid_deaths": 18,
+    "store_min_winter": 364,
+    "store_end": 334,
+    "famine": 0,
+    "disputes_new": 3,
+    "disputes_settled": 3,
+    "laws_adopted": 0,
+    "left": 1
+   },
+   {
+    "done": true,
+    "year": 277,
+    "births": 34,
+    "deaths": 18,
+    "kid_deaths": 8,
+    "store_min_winter": 315,
+    "store_end": 281,
+    "famine": 0,
+    "disputes_new": 3,
+    "disputes_settled": 3,
+    "laws_adopted": 0,
+    "left": 3
+   }
+  ],
+  "total": {
+   "births": 171,
+   "deaths": 148,
+   "kid_deaths": 71,
+   "famine": 0,
+   "disputes_new": 15,
+   "laws_adopted": 0,
+   "left": 7,
+   "store_min_winter_min": 315,
+   "low_winters": 0
+  },
+  "stage": {
+   "start": {
+    "g5_stage": 2,
+    "leader": null,
+    "judged": 9,
+    "settled": 580,
+    "penalty_laws": 0,
+    "penalties": 0,
+    "g7_written_laws": 0,
+    "g7_office_levels": 0,
+    "g7_levels": 0,
+    "fissions": 16
+   },
+   "end": {
+    "g5_stage": 2,
+    "leader": null,
+    "judged": 9,
+    "settled": 592,
+    "penalty_laws": 0,
+    "penalties": 0,
+    "g7_written_laws": 0,
+    "g7_office_levels": 0,
+    "g7_levels": 0,
+    "fissions": 17
+   },
+   "laws_adopted_start": 179,
+   "laws_adopted_end": 179
+  },
+  "office": null
+ },
+ {
+  "run": "O1",
+  "start_day": 32759,
+  "end_day": 33359,
+  "years": [
+   {
+    "done": true,
+    "year": 273,
+    "births": 36,
+    "deaths": 28,
+    "kid_deaths": 13,
+    "store_min_winter": 498,
+    "store_end": 464,
+    "famine": 0,
+    "disputes_new": 3,
+    "disputes_settled": 3,
+    "laws_adopted": 2,
+    "left": 0
+   },
+   {
+    "done": true,
+    "year": 274,
+    "births": 40,
+    "deaths": 40,
+    "kid_deaths": 19,
+    "store_min_winter": 458,
+    "store_end": 426,
+    "famine": 0,
+    "disputes_new": 3,
+    "disputes_settled": 3,
+    "laws_adopted": 1,
+    "left": 2
+   },
+   {
+    "done": true,
+    "year": 275,
+    "births": 33,
+    "deaths": 24,
+    "kid_deaths": 14,
+    "store_min_winter": 430,
+    "store_end": 396,
+    "famine": 0,
+    "disputes_new": 3,
+    "disputes_settled": 3,
+    "laws_adopted": 1,
+    "left": 0
+   },
+   {
+    "done": true,
+    "year": 276,
+    "births": 24,
+    "deaths": 34,
+    "kid_deaths": 15,
+    "store_min_winter": 459,
+    "store_end": 427,
+    "famine": 0,
+    "disputes_new": 3,
+    "disputes_settled": 3,
+    "laws_adopted": 2,
+    "left": 1
+   },
+   {
+    "done": true,
+    "year": 277,
+    "births": 28,
+    "deaths": 25,
+    "kid_deaths": 17,
+    "store_min_winter": 408,
+    "store_end": 375,
+    "famine": 0,
+    "disputes_new": 3,
+    "disputes_settled": 2,
+    "laws_adopted": 0,
+    "left": 1
+   }
+  ],
+  "total": {
+   "births": 161,
+   "deaths": 151,
+   "kid_deaths": 78,
+   "famine": 0,
+   "disputes_new": 15,
+   "laws_adopted": 6,
+   "left": 4,
+   "store_min_winter_min": 408,
+   "low_winters": 0
+  },
+  "stage": {
+   "start": {
+    "g5_stage": 2,
+    "leader": null,
+    "judged": 9,
+    "settled": 580,
+    "penalty_laws": 0,
+    "penalties": 0,
+    "g7_written_laws": 0,
+    "g7_office_levels": 0,
+    "g7_levels": 0,
+    "fissions": 16
+   },
+   "end": {
+    "g5_stage": 2,
+    "leader": null,
+    "judged": 9,
+    "settled": 590,
+    "penalty_laws": 0,
+    "penalties": 0,
+    "g7_written_laws": 0,
+    "g7_office_levels": 0,
+    "g7_levels": 0,
+    "fissions": 17
+   },
+   "laws_adopted_start": 179,
+   "laws_adopted_end": 186
+  },
+  "office": {
+   "clerk": "ソワ114",
+   "props": 7,
+   "adopted": [
+    {
+     "law": "L1690",
+     "year": 273,
+     "topic": "畑と仕事",
+     "text": "ヤギの頭数を季節のはじめに数えて板に刻み、草で養える数をこえる分は、その季節のうちに家ごとに分けて肉にして蓄えに入れよう。",
+     "after": "その後: 年の終わりの蓄え (日分) 493→464"
+    },
+    {
+     "law": "L1708",
+     "year": 274,
+     "topic": "もめごと",
+     "text": "他の家の畑で草の種を刈ったときは、刈った量と入れた倉を、その日のうちに知らせ板へ刻もう。",
+     "after": "その後: 新しいもめごと 3→3"
+    },
+    {
+     "law": "L1709",
+     "year": 274,
+     "topic": "蓄え",
+     "text": "冬のはじめに村の蓄えの量を板に刻み、前の年より減っていたら、その年の集まりで減ったわけを話し合おう。",
+     "after": "その後: 冬の蓄え (日分) 498→458、蓄えが尽きた日 0→0"
+    },
+    {
+     "law": "L1716",
+     "year": 275,
+     "topic": "もめごと",
+     "text": "量の記録がないもめごとは、双方の覚えを知らせ板に刻み、少ない量なら話し合って収め、次の集まりで報せよう。",
+     "after": "その後: 新しいもめごと 3→3"
+    },
+    {
+     "law": "L1722",
+     "year": 276,
+     "topic": "蓄え",
+     "text": "年の終わりの蓄えが前の年より減ったら、次の年の秋のはじめの集まりで、減ったわけと取りもどす手立てを話し合おう。",
+     "after": "その後: 冬の蓄え (日分) 430→459、蓄えが尽きた日 0→0"
+    },
+    {
+     "law": "L1728",
+     "year": 277,
+     "topic": "もめごと",
+     "text": "収まらないもめごとは、双方が覚えの量を知らせ板に刻み、集まりで2家の代表が間に入って話し合い、収め方を決めよう。",
+     "after": "その後: 新しいもめごと 3→3"
+    },
+    {
+     "law": "L1729",
+     "year": 277,
+     "topic": "もめごと",
+     "text": "刈った家は、刈る前にどの倉へ入れるかを知らせ板に刻み、刈った量も同じ日に刻もう。",
+     "after": "その後: 新しいもめごと 3→3"
+    }
+   ],
+   "rate": 1.0,
+   "no_ground": 0,
+   "missed": 0,
+   "by_topic": {
+    "畑と仕事": [
+     1,
+     1
+    ],
+    "もめごと": [
+     4,
+     4
+    ],
+    "蓄え": [
+     2,
+     2
+    ]
+   },
+   "clerks": [
+    {
+     "name": "ソワ114",
+     "house": "ルタ104の家",
+     "from": 32759,
+     "to": null,
+     "why": null
+    }
+   ],
+   "props_rows": [
+    {
+     "id": "O273-1",
+     "law": "L1690",
+     "year": 273,
+     "topic": "畑と仕事",
+     "status": "採用",
+     "yes": 70,
+     "no": 2,
+     "text": "ヤギの頭数を季節のはじめに数えて板に刻み、草で養える数をこえる分は、その季節のうちに家ごとに分けて肉にして蓄えに入れよう。",
+     "because": [
+      "記272",
+      "L191"
+     ]
+    },
+    {
+     "id": "O274-1",
+     "law": "L1708",
+     "year": 274,
+     "topic": "もめごと",
+     "status": "採用",
+     "yes": 76,
+     "no": 4,
+     "text": "他の家の畑で草の種を刈ったときは、刈った量と入れた倉を、その日のうちに知らせ板へ刻もう。",
+     "because": [
+      "M660",
+      "記273"
+     ]
+    },
+    {
+     "id": "O274-2",
+     "law": "L1709",
+     "year": 274,
+     "topic": "蓄え",
+     "status": "採用",
+     "yes": 77,
+     "no": 1,
+     "text": "冬のはじめに村の蓄えの量を板に刻み、前の年より減っていたら、その年の集まりで減ったわけを話し合おう。",
+     "because": [
+      "記272",
+      "記273"
+     ]
+    },
+    {
+     "id": "O275-1",
+     "law": "L1716",
+     "year": 275,
+     "topic": "もめごと",
+     "status": "採用",
+     "yes": 85,
+     "no": 0,
+     "text": "量の記録がないもめごとは、双方の覚えを知らせ板に刻み、少ない量なら話し合って収め、次の集まりで報せよう。",
+     "because": [
+      "M663",
+      "L1708",
+      "記274"
+     ]
+    },
+    {
+     "id": "O276-1",
+     "law": "L1722",
+     "year": 276,
+     "topic": "蓄え",
+     "status": "採用",
+     "yes": 79,
+     "no": 0,
+     "text": "年の終わりの蓄えが前の年より減ったら、次の年の秋のはじめの集まりで、減ったわけと取りもどす手立てを話し合おう。",
+     "because": [
+      "記275",
+      "記274",
+      "L1709"
+     ]
+    },
+    {
+     "id": "O277-1",
+     "law": "L1728",
+     "year": 277,
+     "topic": "もめごと",
+     "status": "採用",
+     "yes": 56,
+     "no": 8,
+     "text": "収まらないもめごとは、双方が覚えの量を知らせ板に刻み、集まりで2家の代表が間に入って話し合い、収め方を決めよう。",
+     "because": [
+      "M667",
+      "M668",
+      "M669",
+      "L1716",
+      "記276"
+     ]
+    },
+    {
+     "id": "O277-2",
+     "law": "L1729",
+     "year": 277,
+     "topic": "もめごと",
+     "status": "採用",
+     "yes": 63,
+     "no": 1,
+     "text": "刈った家は、刈る前にどの倉へ入れるかを知らせ板に刻み、刈った量も同じ日に刻もう。",
+     "because": [
+      "M667",
+      "M668",
+      "M669",
+      "L1708"
+     ]
+    }
+   ]
+  }
+ }
+]
