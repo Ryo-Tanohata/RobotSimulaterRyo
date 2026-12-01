@@ -84,6 +84,10 @@
   python sim/society/step.py slim_trust --why "<わけ>"  2026-11-06 (docs/society_phase/state_size_plan.md 案 A): TRUST_SPARSE_FROM の日 (年の集まり) の歩で、まだだれも答えていないときだけ、
                                                  state.json の信頼の表 (people[].trust) から 0 を外し、印 (state の trust_sparse) を残す。そのあとは 0 を足さない (ない名前 = 0.0)。
                                                  お題・日・世界は変えない (お題の「仲間への信頼」は前と 1 文字も同じ)。アプリのデータと記録も作り直す (同じになる)
+  python sim/society/step.py slim_prompts         2026-12-01 (本人の決め「1 年の走りを安くする」。docs/society_phase/slim_prompts.md): G7 からの集まりのお題の長い並び
+                                                 (村の大人みな・子みな・畑の 1 枚ずつ・家ごとの住まいと持ち物・年の名前みな・字の読める人みな など) を、代表 1 人に要る分
+                                                 (自分の家は全部・村は数とまとめ) にする印 g7.slim に日を残す。入れたら外さない。世界・乱数・答えの読み方は変えない。
+                                                 すでに書いたお題は変わらないので、step.py refresh_prompts --why "..." で書き直す
   python sim/society/step.py who                 ワークフローのための、読むだけの状態の行 (DAY・PHASE・HOLD・MODE・MEET・NAMES・FEEL・COUNCIL・ASKLOG)
 
 お題は data/prompts/日/段階/名前.md、答えは data/answers/日/段階/名前.json に置く。
@@ -723,7 +727,7 @@ REAL_DATA = Path(__file__).parent / "data"  # 本物の村の置き場所 (写�
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=["init", "status", "day", "evening", "night", "export", "resume", "start2", "season", "ask_why", "next_part", "who", "cards", "heavy", "far_rate", "exp3", "exp4", "refresh_prompts", "slim_app", "slim_trust", "office", "office_read", "law_fix"])
+    ap.add_argument("cmd", choices=["init", "status", "day", "evening", "night", "export", "resume", "start2", "season", "ask_why", "next_part", "who", "cards", "heavy", "far_rate", "exp3", "exp4", "refresh_prompts", "slim_app", "slim_trust", "office", "office_read", "law_fix", "slim_prompts"])
     ap.add_argument("onoff", nargs="?", help="ask_why で、たずねる (on。書かなければ on) か、やめる (off)。cards では、札の表を直したわけ (note)。heavy では on。far_rate では重み (0.5 など)。exp3 では組 (A0・A1・A2)。exp4 では組 (B0・B1)")
     ap.add_argument("--note", default=None, help="exp3・exp4 で、組を入れたわけ (記録に残す)")
     ap.add_argument("--why", default=None, help="refresh_prompts で、お題を書き直すわけ (出来事「区切り」に残す)。slim_app で、軽い形にするわけ (state の app_slim に残す)。slim_trust で、信頼の表の 0 を外すわけ (state の trust_sparse に残す)")
@@ -1557,6 +1561,18 @@ def main():
         save(state)
         print(f"掟の直しを入れた ({state['day']} 日目から): 掟の票は家の大人の数で重く数える・お題の提案はこの 1 年のものだけ。"
               "すでに書いたお題には入っていないので、step.py refresh_prompts で書き直す")
+        return
+    if a.cmd == "slim_prompts":  # 2026-12-01 (本人の決め「1 年の走りを安くする」): お題の長い並びを短くする (prompt_slim.py)。g7.slim に日を残す
+        g = state["era2"].get("g7")
+        if g is None:
+            sys.exit("slim_prompts は G7 から (家の代表だけが答える村) の直し")
+        if g.get("slim") is not None:
+            print(f"お題を短くする印は、もう入っている ({g['slim']} 日目から。何も変えない)")
+            return
+        g["slim"] = state["day"]
+        save(state)
+        print(f"お題を短くする印を入れた ({state['day']} 日目から): 村の大人・子・畑・家ごとの並びと年の名前などを、代表 1 人に要る分にする。"
+              "すでに書いたお題には入っていないので、step.py refresh_prompts --why \"...\" で書き直す")
         return
     if a.cmd == "heavy":  # 2026-10-25 (本人の決め): G8 の続き「重い押し」。g7.heavy に残し、出来事「集落」を書く。世界の乱数は引かない
         import g7  # noqa: E402

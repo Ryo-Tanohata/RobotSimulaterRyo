@@ -3839,7 +3839,7 @@ def _g7_facts(state):
 def season_prompt(state, p, first):
     """季節のお題 (G7 からは、直しで変わった決まりの文に置きかえる。g7.fix_text)"""
     text = _season_prompt(state, p, first)
-    return _g7m().fix_text(state, text) if "g7" in state["era2"] else text
+    return _g7m().prompt_slim.apply(state, p, _g7m().fix_text(state, text)) if "g7" in state["era2"] else text  # 印 g7.slim のときだけ短くする (step.py slim_prompts)
 
 
 def _season_prompt(state, p, first):

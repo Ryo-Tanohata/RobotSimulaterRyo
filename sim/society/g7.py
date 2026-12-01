@@ -19,6 +19,7 @@ from pathlib import Path
 import characters
 import era2
 import hints
+import prompt_slim
 import knowledge  # noqa: F401  (年の集まりの掟と知識は era2.apply_answers のまま)
 import region
 import world
@@ -2894,7 +2895,7 @@ def year_prompt(state, p, first):
  "proposal": {{"text": "...", "because": [出来事の番号]{pen}{fields_prop(state)}}},
  "votes": [{{"id": "L0", "against": "反対する理由", "agree": true, "reason": "決めた理由"}}],
 {' "year_name": "...",' + chr(10) if era2.year_end(state) else ''} "feeling": "..."}}"""
-    return fix_text(state, out)
+    return prompt_slim.apply(state, p, fix_text(state, out))  # 印 g7.slim のときだけ短くする (なければそのまま。step.py slim_prompts)
 
 
 # ---------------- まわりの集落 (4.B。地域の決まりは region.py) ----------------
