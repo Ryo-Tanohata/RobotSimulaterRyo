@@ -1,0 +1,374 @@
+[
+ {
+  "run": "P0",
+  "start_day": 32759,
+  "end_day": 33359,
+  "years": [
+   {
+    "done": true,
+    "year": 273,
+    "births": 36,
+    "deaths": 27,
+    "kid_deaths": 13,
+    "store_min_winter": 523,
+    "store_end": 488,
+    "famine": 0,
+    "disputes_new": 3,
+    "disputes_settled": 3,
+    "laws_adopted": 0,
+    "left": 0
+   },
+   {
+    "done": true,
+    "year": 274,
+    "births": 37,
+    "deaths": 44,
+    "kid_deaths": 19,
+    "store_min_winter": 498,
+    "store_end": 467,
+    "famine": 0,
+    "disputes_new": 3,
+    "disputes_settled": 3,
+    "laws_adopted": 0,
+    "left": 1
+   },
+   {
+    "done": true,
+    "year": 275,
+    "births": 29,
+    "deaths": 19,
+    "kid_deaths": 10,
+    "store_min_winter": 494,
+    "store_end": 457,
+    "famine": 0,
+    "disputes_new": 3,
+    "disputes_settled": 3,
+    "laws_adopted": 0,
+    "left": 1
+   },
+   {
+    "done": true,
+    "year": 276,
+    "births": 24,
+    "deaths": 35,
+    "kid_deaths": 20,
+    "store_min_winter": 498,
+    "store_end": 460,
+    "famine": 0,
+    "disputes_new": 3,
+    "disputes_settled": 3,
+    "laws_adopted": 1,
+    "left": 1
+   },
+   {
+    "done": true,
+    "year": 277,
+    "births": 27,
+    "deaths": 25,
+    "kid_deaths": 17,
+    "store_min_winter": 477,
+    "store_end": 439,
+    "famine": 0,
+    "disputes_new": 3,
+    "disputes_settled": 3,
+    "laws_adopted": 0,
+    "left": 1
+   }
+  ],
+  "total": {
+   "births": 153,
+   "deaths": 150,
+   "kid_deaths": 79,
+   "famine": 0,
+   "disputes_new": 15,
+   "laws_adopted": 1,
+   "left": 4,
+   "store_min_winter_min": 477,
+   "low_winters": 0
+  },
+  "stage": {
+   "start": {
+    "g5_stage": 2,
+    "leader": null,
+    "judged": 9,
+    "settled": 580,
+    "penalty_laws": 0,
+    "penalties": 0,
+    "g7_written_laws": 0,
+    "g7_office_levels": 0,
+    "g7_levels": 0,
+    "fissions": 16
+   },
+   "end": {
+    "g5_stage": 2,
+    "leader": null,
+    "judged": 9,
+    "settled": 595,
+    "penalty_laws": 0,
+    "penalties": 0,
+    "g7_written_laws": 0,
+    "g7_office_levels": 0,
+    "g7_levels": 0,
+    "fissions": 16
+   },
+   "laws_adopted_start": 179,
+   "laws_adopted_end": 180
+  },
+  "office": null
+ },
+ {
+  "run": "P1",
+  "start_day": 32759,
+  "end_day": 33359,
+  "years": [
+   {
+    "done": true,
+    "year": 273,
+    "births": 35,
+    "deaths": 26,
+    "kid_deaths": 13,
+    "store_min_winter": 519,
+    "store_end": 484,
+    "famine": 0,
+    "disputes_new": 3,
+    "disputes_settled": 3,
+    "laws_adopted": 1,
+    "left": 2
+   },
+   {
+    "done": true,
+    "year": 274,
+    "births": 42,
+    "deaths": 41,
+    "kid_deaths": 19,
+    "store_min_winter": 510,
+    "store_end": 480,
+    "famine": 0,
+    "disputes_new": 3,
+    "disputes_settled": 3,
+    "laws_adopted": 1,
+    "left": 1
+   },
+   {
+    "done": true,
+    "year": 275,
+    "births": 32,
+    "deaths": 22,
+    "kid_deaths": 13,
+    "store_min_winter": 452,
+    "store_end": 417,
+    "famine": 0,
+    "disputes_new": 3,
+    "disputes_settled": 3,
+    "laws_adopted": 1,
+    "left": 2
+   },
+   {
+    "done": true,
+    "year": 276,
+    "births": 25,
+    "deaths": 36,
+    "kid_deaths": 13,
+    "store_min_winter": 457,
+    "store_end": 426,
+    "famine": 0,
+    "disputes_new": 3,
+    "disputes_settled": 3,
+    "laws_adopted": 1,
+    "left": 0
+   },
+   {
+    "done": true,
+    "year": 277,
+    "births": 43,
+    "deaths": 26,
+    "kid_deaths": 15,
+    "store_min_winter": 416,
+    "store_end": 380,
+    "famine": 0,
+    "disputes_new": 3,
+    "disputes_settled": 3,
+    "laws_adopted": 0,
+    "left": 0
+   }
+  ],
+  "total": {
+   "births": 177,
+   "deaths": 151,
+   "kid_deaths": 73,
+   "famine": 0,
+   "disputes_new": 15,
+   "laws_adopted": 4,
+   "left": 5,
+   "store_min_winter_min": 416,
+   "low_winters": 0
+  },
+  "stage": {
+   "start": {
+    "g5_stage": 2,
+    "leader": null,
+    "judged": 9,
+    "settled": 580,
+    "penalty_laws": 0,
+    "penalties": 0,
+    "g7_written_laws": 0,
+    "g7_office_levels": 0,
+    "g7_levels": 0,
+    "fissions": 16
+   },
+   "end": {
+    "g5_stage": 2,
+    "leader": null,
+    "judged": 9,
+    "settled": 595,
+    "penalty_laws": 0,
+    "penalties": 0,
+    "g7_written_laws": 0,
+    "g7_office_levels": 0,
+    "g7_levels": 0,
+    "fissions": 16
+   },
+   "laws_adopted_start": 179,
+   "laws_adopted_end": 184
+  },
+  "office": {
+   "clerk": "ソワ114",
+   "props": 5,
+   "adopted": [
+    {
+     "law": "L1690",
+     "year": 273,
+     "topic": "蓄え",
+     "text": "年の終わりの村の蓄えを毎年板に刻み、前の年より減ったら、次の年の集まりでその訳と手当てを話し合おう。",
+     "after": "その後: 冬の蓄え (日分) 528→519、蓄えが尽きた日 0→0"
+    },
+    {
+     "law": "L1713",
+     "year": 274,
+     "topic": "蓄え",
+     "text": "年の終わりの蓄えが前の年より減った年は、冬のはじめに家ごとに一人、蓄えの出入りの板を見て、減った訳を集まりで話そう。",
+     "after": "その後: 冬の蓄え (日分) 519→510、蓄えが尽きた日 0→0"
+    },
+    {
+     "law": "L1724",
+     "year": 275,
+     "topic": "蓄え",
+     "text": "年の終わりの蓄えが 450 日分を下回りそうなら、次の年の夏と秋に、各家が蓄えへ入れる量を少しずつ増やそう。",
+     "after": "その後: 冬の蓄え (日分) 510→452、蓄えが尽きた日 0→0"
+    },
+    {
+     "law": "L1746",
+     "year": 276,
+     "topic": "蓄え",
+     "text": "年の終わりの蓄えが前の年より 30 日分以上減った年は、次の年の秋に、取った木の実と肉の半分を蓄えへ入れることを、家ごとに心がけよう。",
+     "after": "その後: 冬の蓄え (日分) 452→457、蓄えが尽きた日 0→0"
+    },
+    {
+     "law": "L1751",
+     "year": 277,
+     "topic": "もめごと",
+     "text": "よその畑を手伝って刈るときは、刈る前にどちらの倉に入れるかを両家で決め、刈った量もいっしょに知らせ板に書こう。",
+     "after": "その後: 新しいもめごと 3→3"
+    }
+   ],
+   "rate": 1.0,
+   "no_ground": 0,
+   "missed": 0,
+   "by_topic": {
+    "蓄え": [
+     4,
+     4
+    ],
+    "もめごと": [
+     1,
+     1
+    ]
+   },
+   "clerks": [
+    {
+     "name": "ソワ114",
+     "house": "ルタ104の家",
+     "from": 32759,
+     "to": null,
+     "why": null
+    }
+   ],
+   "props_rows": [
+    {
+     "id": "O273-1",
+     "law": "L1690",
+     "year": 273,
+     "topic": "蓄え",
+     "status": "採用",
+     "yes": 114,
+     "no": 0,
+     "text": "年の終わりの村の蓄えを毎年板に刻み、前の年より減ったら、次の年の集まりでその訳と手当てを話し合おう。",
+     "because": [
+      "記268",
+      "記272",
+      "L187"
+     ]
+    },
+    {
+     "id": "O274-1",
+     "law": "L1713",
+     "year": 274,
+     "topic": "蓄え",
+     "status": "採用",
+     "yes": 115,
+     "no": 1,
+     "text": "年の終わりの蓄えが前の年より減った年は、冬のはじめに家ごとに一人、蓄えの出入りの板を見て、減った訳を集まりで話そう。",
+     "because": [
+      "記273",
+      "記272",
+      "L1690"
+     ]
+    },
+    {
+     "id": "O275-1",
+     "law": "L1724",
+     "year": 275,
+     "topic": "蓄え",
+     "status": "採用",
+     "yes": 104,
+     "no": 14,
+     "text": "年の終わりの蓄えが 450 日分を下回りそうなら、次の年の夏と秋に、各家が蓄えへ入れる量を少しずつ増やそう。",
+     "because": [
+      "記274",
+      "記273",
+      "L1713"
+     ]
+    },
+    {
+     "id": "O276-1",
+     "law": "L1746",
+     "year": 276,
+     "topic": "蓄え",
+     "status": "採用",
+     "yes": 110,
+     "no": 6,
+     "text": "年の終わりの蓄えが前の年より 30 日分以上減った年は、次の年の秋に、取った木の実と肉の半分を蓄えへ入れることを、家ごとに心がけよう。",
+     "because": [
+      "記275",
+      "L1724",
+      "L199"
+     ]
+    },
+    {
+     "id": "O277-1",
+     "law": "L1751",
+     "year": 277,
+     "topic": "もめごと",
+     "status": "採用",
+     "yes": 119,
+     "no": 0,
+     "text": "よその畑を手伝って刈るときは、刈る前にどちらの倉に入れるかを両家で決め、刈った量もいっしょに知らせ板に書こう。",
+     "because": [
+      "M669",
+      "記276"
+     ]
+    }
+   ]
+  }
+ }
+]
