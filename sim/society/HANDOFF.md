@@ -10,6 +10,12 @@
   このリポジトリでは `sim/society/data/` を .gitignore に入れ、追いかけるのをやめた (今までの歴史は消していない。32729 日目のコミットまではここにある)。
   `tools/season_step.sh` は、データの置き場所が git (clone) なら、そこでコミットして送る (写しの村も同じ。ブランチへ)。
   機械がリセットされたら: `git clone https://github.com/Ryo-Tanohata/forking-paths sim/society/data` (セッションに forking-paths を add_repo してから)。
+- **2026-12-11 本物の村の写しを公開リポジトリへ (本人「お任せします」)**: 本物の村の記録 (32759 日目、5 コミット、77021 ファイル、約 1GB の git) を、このリポジトリの記録だけのブランチ `village/main` に送った (コードと歴史を共有しない。先頭 `c7349a2f4` は forking-paths の main と同じ)。公開リポジトリなので誰でも読める (本人は承知)。
+  - 読むだけ (時空ツアーなど): `git clone --depth 1 --single-branch --branch village/main https://github.com/Ryo-Tanohata/RobotSimulaterRyo sim/society/data`
+  - コードの作業は main だけ: `git clone --single-branch --branch main ...`。全部の枝を取る clone はしない。
+  - **村を回す側の clone 先と `season_step.sh` の送り先は、まだ forking-paths のまま** (写しの村 P0 を回している最中なので変えていない。本物の村を再開する前に切りかえる)。
+  - 写しの村 O0・O1・P0・P1 は、まだ forking-paths にある (`village/O0` などへは未移動)。
+  - `state.json` (86MB) は GitHub の 100MiB の上限に近い。P0 では、コミットの直前に gzip の写し (`state.json.gz`・`app_data.json.gz`) だけを置く方式にした (`data_P0/.githooks/pre-commit`)。本物の村も同じ方式にするのがおすすめ (本人に案を出す)。
 - **掟の直し** (`step.py law_fix`、g7.law_fix = 32759): 代表だけが答える村 (rep_mode) で掟の票を 1 人 1 票で数えていたため、104 年目 (12461 日目) から掟が 1 つも決まっていなかった。
   代表の票を家の大人の数で重く数える (g7._vote_weights)。お題の提案はこの 1 年のものだけ (前の年までの 1,448 本は「流れた」)。お題は 1 人 約 74 万字 → 約 31 万字。試験 `tools/test_law_fix.py`。
 - **記録と案の係** (`office.py`、写しの村だけ): 設計 `docs/society_phase/office_design.md`、事前登録 `office_prereg.md`、試験 `tools/test_office.py`。
