@@ -31,11 +31,11 @@ fi
 # 2026-11-28 (本人の決め): 村のデータは非公開の Ryo-Tanohata/forking-paths に置く。データの置き場所が自分の git (forking-paths の clone) なら、
 #   そこでコミットして送る (写しの村はそのブランチ)。そうでなければ前と同じく、このリポジトリにコミットする
 if [ -d "$DATA/.git" ]; then
-  git -C "$DATA" add -A . && git -C "$DATA" -c user.name=Ryo-Tanohata -c user.email=39688846+Ryo-Tanohata@users.noreply.github.com commit -q -m "社会シミュレーション: ${TAG}${D} 日目から (${K:-季節})" -m "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>${CLAUDE_SESSION_URL:+
+  git -C "$DATA" add -A . && git -C "$DATA" -c user.name=Claude -c user.email=noreply@anthropic.com commit -q -m "社会シミュレーション: ${TAG}${D} 日目から (${K:-季節})" -m "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>${CLAUDE_SESSION_URL:+
 Claude-Session: $CLAUDE_SESSION_URL}" && echo committed
   for t in 1 2 3 4; do git -C "$DATA" push -q origin HEAD 2>&1 | grep -v -e '^remote: warning' -e '^remote: *$' ; [ "${PIPESTATUS[0]}" = 0 ] && { echo pushed; break; }; sleep $((t * 5)); done
-  [ "$DATA" = "sim/society/data" ] && git add sim/society/app/tech_tree.html && git -c user.name=Ryo-Tanohata -c user.email=39688846+Ryo-Tanohata@users.noreply.github.com commit -q -m "テクノロジーツリー: ${D} 日目から" -m "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>" 2>/dev/null
+  [ "$DATA" = "sim/society/data" ] && git add sim/society/app/tech_tree.html && git -c user.name=Claude -c user.email=noreply@anthropic.com commit -q -m "テクノロジーツリー: ${D} 日目から" -m "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>" 2>/dev/null
   exit 0
 fi
-git add "$DATA" && git -c user.name=Ryo-Tanohata -c user.email=39688846+Ryo-Tanohata@users.noreply.github.com commit -q -m "社会シミュレーション: ${TAG}${D} 日目から (${K:-季節})" -m "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>${CLAUDE_SESSION_URL:+
+git add "$DATA" && git -c user.name=Claude -c user.email=noreply@anthropic.com commit -q -m "社会シミュレーション: ${TAG}${D} 日目から (${K:-季節})" -m "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>${CLAUDE_SESSION_URL:+
 Claude-Session: $CLAUDE_SESSION_URL}" && echo committed
