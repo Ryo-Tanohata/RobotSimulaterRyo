@@ -6,6 +6,8 @@
     python3 live_chat.py find [--video <動画ID>]    今のライブのチャットの ID を探す (なければ動画 ID から)
     python3 live_chat.py read                       前に読んだ所からあとの、新しいチャットを 1 行 1 件の JSON で出す
     python3 live_chat.py post "<返事>" [--dry-run]  チャットに書き込む (頭に「🤖 」をつける。200 字まで)
+    python3 live_chat.py think                      「🤖 考え中…」を出す (返事を考え始めたとき。2026-12-14 りょうさんの希望)
+    python3 live_chat.py post "<返事>" --reply      返事を書き、出していた「考え中…」を消す
     python3 live_chat.py status                     覚えている状態 (チャット ID・次に読む所・書いた数) を出す
 
 試し (YouTube を使わない): LIVE_CHAT_FAKE=<jsonl> を渡すと、read はそのファイルから読み、post は書かずに出すだけ。
@@ -105,11 +107,39 @@ def read():
     save_state(s)
     for it in r.get("items", []):
         sn, au = it["snippet"], it["authorDetails"]
-        if au.get("isChatOwner") and sn.get("displayMessage", "").startswith(PREFIX.strip()):
+        if sn.get("displayMessage", "").startswith(PREFIX.strip()):
             continue  # 係自身の返事は読まない
         print(json.dumps({"id": it["id"], "at": sn.get("publishedAt"), "name": au.get("displayName"),
                           "owner": au.get("isChatOwner", False), "mod": au.get("isChatModerator", False),
                           "text": sn.get("displayMessage", ""), "old": first}, ensure_ascii=False))
+
+
+THINKING = "考え中…"
+
+
+def think():
+    """返事を考えている間の印。YouTube のチャットは書き直せないので、出しておいて、返事を書いたら消す (delete は 50 単位)"""
+    s = load_state()
+    if s.get("thinking_id"):
+        return  # もう出ている
+    if os.environ.get("LIVE_CHAT_FAKE"):
+        s["thinking_id"] = "fake"
+        save_state(s)
+        print(json.dumps({"dry_run": True, "text": PREFIX + THINKING}, ensure_ascii=False))
+        return
+    r = call("POST", "liveChat/messages", {"part": "snippet"},
+             {"snippet": {"liveChatId": s["chat_id"], "type": "textMessageEvent", "textMessageDetails": {"messageText": PREFIX + THINKING}}})
+    s["thinking_id"] = r.get("id")
+    save_state(s)
+    print(json.dumps({"thinking": True, "id": s["thinking_id"]}, ensure_ascii=False))
+
+
+def clear_thinking():
+    s = load_state()
+    tid = s.pop("thinking_id", None)
+    save_state(s)
+    if tid and tid != "fake" and not os.environ.get("LIVE_CHAT_FAKE"):
+        call("DELETE", "liveChat/messages", {"id": tid})
 
 
 def post(text, dry=False):
@@ -140,8 +170,12 @@ def main(a):
         find(a[a.index("--video") + 1] if "--video" in a else None)
     elif cmd == "read":
         read()
+    elif cmd == "think":
+        think()
     elif cmd == "post":
         post(a[1], dry="--dry-run" in a)
+        if "--reply" in a and "--dry-run" not in a:
+            clear_thinking()
     elif cmd == "status":
         s = load_state()
         s.pop("page", None)
