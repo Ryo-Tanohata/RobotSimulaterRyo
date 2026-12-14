@@ -1,4 +1,5 @@
-// 話の最後の「今日のテクノロジーツリー」(20〜30 秒) の絵を撮る (2026-12-14 りょうさんの希望)。
+// 話のはじめの「今回のテクノロジーツリー」(20〜30 秒) の絵を撮る (2026-12-14 りょうさんの希望。はじめに置くのもりょうさんの決め)。
+// 題は TT_TITLE (既定「今日のテクノロジーツリー」)。
 // 今日届いた箱 (hl) だけを明るく、ほかは薄くする。要素が入っただけの箱 (part) は点線で囲む。
 //   node shots.cjs <話の json (ep1.json など)> <出力フォルダ>
 const { chromium } = require('playwright');
@@ -15,7 +16,7 @@ const L = JSON.parse(fs.readFileSync(EP, 'utf8'));
   .dimmed{opacity:.18!important;filter:grayscale(1)}
   .hl{outline:5px solid #e8590c!important;outline-offset:4px;border-radius:6px;opacity:1!important;filter:none!important}
   .part{outline:4px dashed #e8590c!important;outline-offset:4px;border-radius:6px;opacity:.75!important;filter:none!important}` });
-  await p.evaluate(() => { for (const [id, t] of [['capbar', ''], ['ttitle', '今日のテクノロジーツリー']]) { const d = document.createElement('div'); d.id = id; d.textContent = t; document.body.appendChild(d); } });
+  await p.evaluate((title) => { for (const [id, t] of [['capbar', ''], ['ttitle', title]]) { const d = document.createElement('div'); d.id = id; d.textContent = t; document.body.appendChild(d); } }, process.env.TT_TITLE || '今日のテクノロジーツリー');
   for (const l of L) {
     const a = l.act;
     await p.evaluate(([hl, part, label]) => {
