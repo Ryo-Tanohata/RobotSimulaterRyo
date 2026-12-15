@@ -18,6 +18,7 @@ def check_item(it):
     if "<" in t + d or ">" in t + d: p.append("< > がある")
     if it.get("kind") not in KINDS: p.append(f"種類が {KINDS} のどれでもない")
     if not it.get("file"): p.append("動画のファイル名がない")
+    if not it.get("youtube") and not it.get("drive_url"): p.append("まだ上げていないのに、ドライブのリンク (drive_url) がない")
     return p
 
 
