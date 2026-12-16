@@ -312,6 +312,9 @@ def _g15_lines(state, i):
     if "t5" in state["era2"]["g7"]:  # 2026-11-22: Society 3.0 フェーズ 5 (印 g7.t5 のあとだけ)
         import t5  # noqa: E402
         out += [f"T5 / {t}" for t in t5.lines(state)]
+    if "bard" in state["era2"]["g7"]:  # 2026-12-16: 吟遊詩人 (印 g7.bard のあとだけ。bard.py)
+        import bard  # noqa: E402
+        out += [f"語り / {t}" for t in bard.lines(state)]
     if "d1" in state["era2"]["g7"]:  # 2026-11-22: 人口の決まりの直し 1 (印 g7.d1 のあとだけ)
         import d1  # noqa: E402
         out += [f"D1 / {t}" for t in d1.lines(state)]
@@ -727,7 +730,7 @@ REAL_DATA = Path(__file__).parent / "data"  # 本物の村の置き場所 (写�
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=["init", "status", "day", "evening", "night", "export", "resume", "start2", "season", "ask_why", "next_part", "who", "cards", "heavy", "far_rate", "exp3", "exp4", "refresh_prompts", "slim_app", "slim_trust", "office", "office_read", "law_fix", "slim_prompts"])
+    ap.add_argument("cmd", choices=["init", "status", "day", "evening", "night", "export", "resume", "start2", "season", "ask_why", "next_part", "who", "cards", "heavy", "far_rate", "exp3", "exp4", "refresh_prompts", "slim_app", "slim_trust", "office", "office_read", "law_fix", "slim_prompts", "bard_add"])
     ap.add_argument("onoff", nargs="?", help="ask_why で、たずねる (on。書かなければ on) か、やめる (off)。cards では、札の表を直したわけ (note)。heavy では on。far_rate では重み (0.5 など)。exp3 では組 (A0・A1・A2)。exp4 では組 (B0・B1)")
     ap.add_argument("--note", default=None, help="exp3・exp4 で、組を入れたわけ (記録に残す)")
     ap.add_argument("--why", default=None, help="refresh_prompts で、お題を書き直すわけ (出来事「区切り」に残す)。slim_app で、軽い形にするわけ (state の app_slim に残す)。slim_trust で、信頼の表の 0 を外すわけ (state の trust_sparse に残す)")
@@ -764,8 +767,8 @@ def main():
     a = ap.parse_args()
     if (a.world is not None or a.count is not None) and a.cmd != "next_part":
         sys.exit("--world と --count は next_part のときだけ書く")
-    if a.why is not None and a.cmd not in ("refresh_prompts", "slim_app", "slim_trust"):
-        sys.exit("--why は refresh_prompts・slim_app・slim_trust のときだけ書く")
+    if a.why is not None and a.cmd not in ("refresh_prompts", "slim_app", "slim_trust", "bard_add"):
+        sys.exit("--why は refresh_prompts・slim_app・slim_trust・bard_add のときだけ書く")
     if a.push is not None and a.cmd != "resume":
         sys.exit("--push は resume のときだけ書く")
     if a.levers is not None and a.push is None:
@@ -1561,6 +1564,16 @@ def main():
         save(state)
         print(f"掟の直しを入れた ({state['day']} 日目から): 掟の票は家の大人の数で重く数える・お題の提案はこの 1 年のものだけ。"
               "すでに書いたお題には入っていないので、step.py refresh_prompts で書き直す")
+        return
+    if a.cmd == "bard_add":  # 2026-12-16 (本人「吟遊詩人的なのも欲しい」「お任せします」): 作る側が語り継ぐ人を 1 人入れる (印 g7.bard。bard.py)。1 回だけ
+        import bard  # noqa: E402
+        why = bard.refusal(state, a.why)
+        if why:
+            sys.exit(f"bard_add は入れない: {why}")
+        m = bard.mark(state, a.why)
+        save(state)
+        print(f"* 語り継ぐ人 {m['name']} ({m['sex']}・{m['age']} 才。{m['household']} を立てた) を {state['day'] + 1} 日目から入れた。{m['setting']}。"
+              f"語れる話 {len(m['stories'])} 種。本人の言葉: {m['why']}。すでに書いたお題には入っていないので、step.py refresh_prompts --why \"...\" で書き直す")
         return
     if a.cmd == "slim_prompts":  # 2026-12-01 (本人の決め「1 年の走りを安くする」): お題の長い並びを短くする (prompt_slim.py)。g7.slim に日を残す
         g = state["era2"].get("g7")

@@ -269,8 +269,12 @@ def apply_answers(state, answers, how="集まり"):
         for s in (a.get("say") or [])[:2]:
             text = str((s or {}).get("text", ""))[:200] if isinstance(s, dict) else ""
             to = (s or {}).get("to", "みんな") if isinstance(s, dict) else "みんな"
+            story = None
+            if g7 and "bard" in e2["g7"]:  # 吟遊詩人 (印 g7.bard のあとだけ。bard.py): 語る人の話の番号を、記録の言葉に置きかえる
+                import bard  # noqa: E402
+                text, story, to = bard.expand_say(state, name, text, to)
             if text:
-                eid = log(state, "話す", name, f"{name} → {to}: 「{text}」", to=to)
+                eid = log(state, "話す", name, f"{name} → {to}: 「{text}」", to=to, **({"story": story} if story else {}))
                 talk.append({"day": state["day"], "from": name, "text": text, "event": eid, "to": to})
         knowledge.apply_updates(state, p, a.get("knowledge"))
         prop = a.get("proposal")

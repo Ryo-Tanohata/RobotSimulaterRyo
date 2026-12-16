@@ -801,6 +801,9 @@ def key_houses(state):
     nc = _g(state).get("newcomer")
     if nc and any(p["name"] == nc["name"] and p["alive"] and not p.get("child") for p in state["people"]):
         hs.add(nc["household"])
+    bd = state["era2"]["g7"].get("bard")  # 吟遊詩人 (印 g7.bard のあとだけ。bard.py): 語る人の家も答える家に足す
+    if bd and any(p["name"] == bd["name"] and p["alive"] and not p.get("child") for p in state["people"]):
+        hs.add(bd["household"])
     for yy in (str(y), str(y - 1)):
         for r in (_g(state)["wsyear"].get(yy) or {}).values():
             for h in sorted(r["houses"], key=lambda h: -r["houses"][h])[:3]:
@@ -1114,6 +1117,9 @@ def prompt_block(state, p):
     i4 = _i4(state)
     rows += i4.read_lines(state, p) if i4 else [read_line(state, name)]  # Society 4.0 フェーズ 1 (印のあとだけ): 字の行に、習っている人と「字を教える」
     rows.append(g14.keep_line(state, p))
+    if (state["era2"]["g7"].get("bard") or {}).get("name") == name:  # 吟遊詩人 (印 g7.bard のあとだけ): 語る人に、語れる話の一覧
+        import bard  # noqa: E402
+        rows += bard.block_lines(state, p)
     rows.append("- workshop は答えた人の中でいちばん多い中身に決まる (1 人の答えでも決まる)。書かないなら \"workshop\": []")
     rows.append("いまの進み (水の作業場と燃える石):")
     rows += progress_lines(state)
