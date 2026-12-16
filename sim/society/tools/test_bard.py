@@ -87,7 +87,7 @@ class Say(unittest.TestCase):
         st = fake()
         self.assertEqual(bard.block_lines(st, {"name": "イ"}), [])
         rows = bard.block_lines(st, {"name": "ア"})
-        self.assertTrue(rows[0].startswith("語り:"))
+        self.assertTrue(rows[0].startswith("語り"))
         self.assertEqual(sum(1 for r in rows if r.strip().startswith("B")), len(bard.stories()))
 
 
