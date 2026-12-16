@@ -1,0 +1,34 @@
+[
+{
+"id": "day02_short1",
+"type": "state",
+"day": 84,
+"label": "0年85日目のテクノロジーツリー",
+"label_en": "The tree on day 85 of year 0"
+},
+{
+"id": "day02_short2",
+"type": "state",
+"day": 84,
+"label": "0年85日目のテクノロジーツリー",
+"label_en": "The tree on day 85 of year 0"
+},
+{
+"id": "day02_short3",
+"type": "grow",
+"box": "#t-t_settle",
+"label": "定住",
+"label_en": "Settlement",
+"when": "1年32日目",
+"when_en": "Day 32 of year 1"
+},
+{
+"id": "day02_short4",
+"type": "grow",
+"box": "#t-t_settle",
+"label": "定住",
+"label_en": "Settlement",
+"when": "1年32日目",
+"when_en": "Day 32 of year 1"
+}
+]

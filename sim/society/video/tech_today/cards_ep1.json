@@ -1,0 +1,34 @@
+[
+{
+"id": "day01_short1",
+"type": "grow",
+"box": "#t-s_law",
+"label": "集まりと掟",
+"label_en": "Gatherings and laws",
+"when": "0年8日目",
+"when_en": "Day 8 of year 0"
+},
+{
+"id": "day01_short2",
+"type": "state",
+"day": 12,
+"label": "0年13日目のテクノロジーツリー",
+"label_en": "The tree on day 13 of year 0"
+},
+{
+"id": "day01_short3",
+"type": "grow",
+"box": "#t-t_forage",
+"label": "狩り",
+"label_en": "Hunting",
+"when": "0年30日目",
+"when_en": "Day 30 of year 0"
+},
+{
+"id": "day01_short4",
+"type": "state",
+"day": 32,
+"label": "0年33日目のテクノロジーツリー",
+"label_en": "The tree on day 33 of year 0"
+}
+]
