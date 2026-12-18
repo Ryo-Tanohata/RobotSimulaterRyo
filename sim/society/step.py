@@ -194,6 +194,11 @@ def _archive(state):
             print(f"記録: 亡くなった人・村を出た人 {h} 人の聞いた話と、しまった年の話 {n} 件の中身を {DATA.name}/{archive.DIR}/ に出した")
     except Exception as ex:  # しまえなくても、世界を止めない
         print(f"記録: 古い年をしまえなかった ({type(ex).__name__}: {ex})。state.json はしまう前のまま")
+    try:  # 2026-12-18: 病がはやる年の控え (state は読むだけ)
+        if archive.note_sick(state, DATA):
+            print(f"記録: 病がはやる年の控えを {DATA.name}/{archive.DIR}/{archive.SICK_FILE} に足した")
+    except Exception as ex:
+        print(f"記録: 病の年の控えを書けなかった ({type(ex).__name__}: {ex})")
 
 
 def _hold_text(state):

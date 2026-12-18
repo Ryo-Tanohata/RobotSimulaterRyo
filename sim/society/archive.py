@@ -171,6 +171,26 @@ def move(state, data, start=False):
     return list(range(upto + 1, last + 1))
 
 
+SICK_FILE = "sick_years.json"  # 2026-12-18 (本人の了承): 病がはやる年の控え。g7.sick は次に当たるまで同じ年のまま残り、当たると上書きされるので、年ごとに写しておく
+
+
+def note_sick(state, data):
+    """g7.sick (病がはやる年と季節) を data/archive/sick_years.json に足す (state は読むだけ。変えない・乱数も引かない)。足したら True"""
+    g = ((state.get("era2") or {}).get("g7") or {}).get("sick")
+    if not g or "year" not in g:
+        return False
+    f = Path(data) / DIR / SICK_FILE
+    cur = json.loads(f.read_text(encoding="utf-8")) if f.exists() else {"v": 1, "note": "g7.sick の写し。キーは病がはやる年、値は季節・見込み・引いた日", "sick": {}}
+    rec = {"season": g["season"], "p": g["p"], "drawn_day": g["day"]}
+    if cur["sick"].get(str(g["year"])) == rec:
+        return False
+    cur["sick"][str(g["year"])] = rec
+    cur["sick"] = dict(sorted(cur["sick"].items(), key=lambda kv: int(kv[0])))
+    f.parent.mkdir(parents=True, exist_ok=True)
+    f.write_text(json.dumps(cur, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    return True
+
+
 def full(state, data):
     """しまった記録を戻した state (写し。state は変えない)。しまっていない state はそのまま返す。
     戻したものは、しまう前の state とまったく同じ (鍵の順も。"archive" はない)"""

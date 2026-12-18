@@ -19,7 +19,7 @@ def g(y, k, pat, cast=float, default=None):
 bard = re.search(r"語り / (.*)", txt); bard = bard.group(1) if bard else ""
 # 病がはやった年: refs_local/sick_years_P0.json (g7.sick を過去の保存から読んだもの。325 年から 335 年までは確かめた)
 import json as _json
-_sf = pathlib.Path(os.environ.get("SICK_FILE", R/"refs_local/sick_years_P0.json"))
+_sf = pathlib.Path(os.environ.get("SICK_FILE") or next((x for x in (pathlib.Path(os.environ.get("SOC_DATA", "")) / "archive/sick_years.json", R/"refs_local/sick_years_P0.json") if x.is_file()), R/"refs_local/sick_years_P0.json"))
 _sick = _json.load(open(_sf, encoding="utf-8")).get("sick", {}) if _sf.exists() else {}
 SICK_KNOWN_FROM = 325
 rows = {}
