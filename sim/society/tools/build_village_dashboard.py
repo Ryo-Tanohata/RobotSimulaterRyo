@@ -38,7 +38,7 @@ h1{font-size:20px;margin:0 0 2px} h2{font-size:16px;margin:0 0 8px;border-left:5
 <div class="card"><h2>目標の状態 (村の決まり d1〜d5)</h2><!--SPEC:goals--><div class="bar" id="sbar"></div><div class="legend" id="slg"></div><div class="goals" id="goals"></div>
 <p class="note">状態の分け方: 達成=○で、基準から十分にはなれている / 順調=○ / 注意=○だが基準の端に近い (範囲の幅の 30% 未満) / 未達成=×。これは試作の案です。</p></div>
 <div class="card"><h2>働いた日数のながれ</h2><!--SPEC:sankey--><div id="sankey"></div><p class="note">帯の太さが日数です (人日 = 1 人が 1 日働いたこと)。細かい仕事 (狩り・採集・土器など) の内わけは、まだ出していません。</p></div>
-<div class="card"><h2>5 年の動き</h2><!--SPEC:lines--><div class="g2" id="lines"></div><p class="note">点線は、作る側が吟遊詩人を入れた年です (作る側が入れたこと。村の人が決めたことではありません)。</p></div>
+<div class="card"><h2>5 年の動き</h2><!--SPEC:lines--><div class="g2" id="lines"></div><p class="note">赤くぬった年は、「病がはやる年」(その年の 1 つの季節で、子の死と大人の病の死が 3 倍になる決まり。年ごとの 15% の抽選) です。点線は、作る側が吟遊詩人を入れた年です (作る側が入れたこと。村の人が決めたことではありません)。</p></div>
 <div class="card"><h2>まちの特徴 (偏差値のレーダー)</h2><!--SPEC:radar--><div class="sel">見る年 <select id="r1"></select> くらべる年 <select id="r2"></select></div><div id="radar"></div>
 <p class="note">偏差値 = 50 + 10 × (その年 − 5 年の平均) ÷ 5 年のばらつき。5 年ぶんの小さな基準なので、わずかな差が大きく見えます。順位づけではなく、形を見るためのものです。実線=見る年、点線=くらべる年。</p></div>
 <div class="card"><h2>この画面を読むときの注意</h2><!--SPEC:notes--><ul class="note"><li>ここはシミュレーションの村で、実在しません。</li><li>相関や前後の比べは、原因を示しません。吟遊詩人など「作る側が入れたこと」は、印をつけて分けています。</li><li>「記録の言葉」と「AI が書いた言葉」は、この画面では混ぜていません (数字だけを出しています)。</li><li id="bardnote"></li></ul></div>
@@ -56,7 +56,7 @@ function status(y){const r=R[y];const m=[];
  return m}
 const SL={ok:'達成',good:'順調',warn:'注意',bad:'未達成'};
 function head(){const r=R[cur];const sc=status(cur);const sc2=sc.filter(x=>x.s=='bad').length?'D':sc.filter(x=>x.s=='warn').length>=2?'B':'A';
- document.getElementById('kp').innerHTML=`<div><b>${fmt(r['人'])}</b><span>人口 (大人 ${fmt(r['大人'])})</span></div><div><b>${fmt(r['蓄え'])}<small style="font-size:14px"> 日分</small></b><span>蓄え (年の終わり)</span></div><div><b>${r['丸']}/5</b><span>決まりの ○</span></div><div><b>${r['饉']}</b><span>ききん</span></div><div><b>${sc2}<span class="grade" style="font-size:0;border:0;padding:0;margin:0"></span></b><span>総合 (注意が 2 つ以上なら B)</span></div>`;
+ document.getElementById('kp').innerHTML=`<div><b>${fmt(r['人'])}</b><span>人口 (大人 ${fmt(r['大人'])})</span></div><div><b>${fmt(r['蓄え'])}<small style="font-size:14px"> 日分</small></b><span>蓄え (年の終わり)</span></div><div><b>${r['丸']}/5</b><span>決まりの ○</span></div><div><b>${r['饉']}</b><span>ききん</span></div><div><b style="font-size:20px;color:${r['病']?'#b03a36':'inherit'}">${r['病']?'病の年 ('+r['病']+'の季節)':(r['病']===null?'—':'なし')}</b><span>病がはやる年か (3 倍の季節)</span></div><div><b>${sc2}<span class="grade" style="font-size:0;border:0;padding:0;margin:0"></span></b><span>総合 (注意が 2 つ以上なら B)</span></div>`;
  const cnt={ok:0,good:0,warn:0,bad:0};sc.forEach(x=>cnt[x.s]++);
  document.getElementById('sbar').innerHTML=['ok','good','warn','bad'].map(s=>`<i style="width:${cnt[s]*20}%;background:${C[s]}"></i>`).join('');
  document.getElementById('slg').innerHTML=['ok','good','warn','bad'].map(s=>`<span style="--c:${C[s]}">${SL[s]} <b>${cnt[s]}</b></span>`).join('')+`<span class="mu" style="margin-left:auto">${cur}年</span>`;
@@ -71,6 +71,7 @@ function line(key,title,unit,d=0){const W=440,H=160,L=48,T=26;const vs=Y.map(y=>
  const bi=Y.indexOf(D.bardYear);if(bi>=0)o+=`<line x1="${X(bi)}" x2="${X(bi)}" y1="${T}" y2="${H-26}" stroke="#b06a3b" stroke-dasharray="4 3"/><text x="${X(bi)+3}" y="${H-30}" font-size="10" fill="#b06a3b">吟遊詩人が加わる</text>`;
  else if(D.bardYear<Y[0])o+=`<text x="${L}" y="${H-30}" font-size="10" fill="#b06a3b">← 吟遊詩人は ${D.bardYear} 年に加わった</text>`;
  o+=`<polyline fill="none" stroke="#2f6f8f" stroke-width="2" points="${vs.map((v,i)=>X(i)+','+V(v)).join(' ')}"/>`;
+ Y.forEach((y,i)=>{if(R[y]['病']){o+=`<rect x="${X(i)-14}" y="${T}" width="28" height="${H-26-T}" fill="#d9534f" opacity=".10"/><text x="${X(i)}" y="${H-30}" font-size="10" text-anchor="middle" fill="#b03a36">病の年</text>`}});
  vs.forEach((v,i)=>{o+=`<circle cx="${X(i)}" cy="${V(v)}" r="${Y[i]==cur?5.5:3.5}" fill="${Y[i]==cur?'#1d2520':'#2f6f8f'}" stroke="#fbfcfa" stroke-width="2"/><text x="${X(i)}" y="${V(v)-8}" font-size="10" text-anchor="middle">${fmt(v,d)}</text><text x="${X(i)}" y="${H-8}" font-size="10" text-anchor="middle" fill="#5a675e">${Y[i]}</text>`});return o+'</svg>'}
 function lines(){document.getElementById('lines').innerHTML=[line('蓄え','蓄え (年の終わり)','日分'),line('人','人口','人'),line('寿命','平均寿命','歳',1),line('出生','合計特殊出生率','',2),line('読','読める大人','%',1),line('畑','畑仕事の割合','%',1)].join('')}
 const AX=[['人','人口',0],['蓄え','蓄え',0],['寿命','平均寿命',1],['出生','出生率',2],['増','自然増加',2],['読','読める大人',1]];
@@ -116,7 +117,7 @@ SPECS = {
   [("引用: チームみらい", Q), ("引用: 村上市", Q)]),
  "lines": spec([
   ("目的", "「5 年の変化」と、「作る側が入れたこと」の前後を見る。"),
-  ("集めるもの", "蓄え・人口・平均寿命・出生率・読める大人・畑仕事の割合 (5 年ぶん)。作る側が入れたことの年 (例: 旅の語り手)。<br>出所: 村の記録 (年ごとの D1・I4 行)。古い年は、過去の保存からも取り出せる。"),
+  ("集めるもの", "蓄え・人口・平均寿命・出生率・読める大人・畑仕事の割合 (5 年ぶん)。作る側が入れたことの年 (例: 旅の語り手)。病がはやった年 (村の記録 g7.sick。過去の保存から読む)。<br>出所: 村の記録 (年ごとの D1・I4 行)。古い年は、過去の保存からも取り出せる。"),
   ("見せ方", "折れ線 (1 指標 1 枚) + 入れた年に点線。数字を点の上に出す。"),
   ("引用", "年ごとの折れ線: デジ庁ダッシュボード (客観・主観データの折れ線、ガイドブック p.52-54)。目標・実績を年で並べる: 村上市 記載要領 (H23〜H26 の欄)。作る側が入れたことの印: 自作。")],
   [("引用: デジ庁", Q), ("引用: 村上市", Q), ("自作: 入れた年の印", M)]),

@@ -17,6 +17,11 @@ def g(y, k, pat, cast=float, default=None):
     m = re.search(pat, Y[y].get(k, ""))
     return cast(m.group(1).replace(",", "")) if m else default
 bard = re.search(r"語り / (.*)", txt); bard = bard.group(1) if bard else ""
+# 病がはやった年: refs_local/sick_years_P0.json (g7.sick を過去の保存から読んだもの。325 年から 335 年までは確かめた)
+import json as _json
+_sf = pathlib.Path(os.environ.get("SICK_FILE", R/"refs_local/sick_years_P0.json"))
+_sick = _json.load(open(_sf, encoding="utf-8")).get("sick", {}) if _sf.exists() else {}
+SICK_KNOWN_FROM = 325
 rows = {}
 for y in yrs:
     d = {}
@@ -30,6 +35,7 @@ for y in yrs:
     d["d"] = {k: v for k, v in marks}; d["丸"] = sum(1 for v in d["d"].values() if v == "○")
     d["働"] = g(y, "S4", r"/(\d+) 人日", int); d["知"] = g(y, "I4", r"知らせ (\d+) 枚", int); d["読"] = g(y, "I4", r"読める大人 \d+/\d+ \(([\d.]+)%\)")
     d["町"] = g(y, "T5", r"果たした町の頼み (\d+)", int); d["板"] = g(y, "S3", r"板 ひいた (\d+)", int)
+    d["病"] = (_sick[str(y)]["season"] if str(y) in _sick else "") if (y >= SICK_KNOWN_FROM and _sick) else None  # 季節の名前 / "" (はやらなかった) / None (未確認)
     rows[y] = d
 def pt(v, cuts):  # cuts: 5,4,3,2 点のしきい値 (大きいほど良い)
     for p, c in zip((5, 4, 3, 2), cuts):
@@ -95,6 +101,7 @@ small{{color:#5a675e}} .note{{font-size:13px;color:#5a675e}} .big{{font-size:28p
 {tr("畑仕事の割合","畑","{:.1f}","%")}{tr("食べ物でない仕事の割合","非食","{:.1f}","%")}{tr("水の道 (人日)","水","{:,}")}{tr("知らせ板 (枚)","知")}{tr("町の頼みを果たした","町")}{tr("板をひいた","板","{:,}")}</table>
 <p class="note">成果指標 (どんな状態になったか)</p><table><tr><th>指標</th><th>目標 (d の範囲)</th>{th()}</tr>
 {tr("人口","人","{:,}")}{tr("生まれた","生")}{tr("亡くなった","死")}{tr("平均寿命 d1","寿命","{:.1f}","歳","28.0〜40.0")}{tr("自然増加 d3","増","{:.2f}","%/年","d3 ○")}{tr("合計特殊出生率 d4","出生","{:.2f}","","3.5〜5.0")}{tr("蓄え 年の終わり d5","蓄え","{:,}","日分","200 日以上")}{tr("ききん","饉","{}","","0")}{tr("読める大人","読","{:.1f}","%")}
+<tr><td>病がはやった年</td><td>(3 倍の季節)</td>{"".join(f"<td>{'はやった ('+rows[y]['病']+'の季節)' if rows[y]['病'] else ('—' if rows[y]['病'] is None else 'なし')}</td>" for y in yrs)}</tr>
 <tr><td>決まり d1〜d5</td><td>5 つとも ○</td>{"".join(f"<td>{rows[y]['丸']}/5 が ○ ({' '.join(k+v for k,v in rows[y]['d'].items())})</td>" for y in yrs)}</tr></table>
 <h2>3 コスト</h2><table><tr><th>項目</th>{th()}</tr>
 <tr><td>村全体で働いた日数 (人日)</td>{"".join(f"<td>{rows[y]['働']:,}</td>" for y in yrs)}</tr>
