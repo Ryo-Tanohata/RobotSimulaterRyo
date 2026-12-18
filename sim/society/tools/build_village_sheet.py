@@ -23,7 +23,7 @@ for y in yrs:
     d["人"] = g(y, "D1", r"人 (\d+) \(", int); d["大人"] = g(y, "D1", r"大人 (\d+)", int)
     d["生"] = g(y, "D1", r"生まれた (\d+)", int); d["死"] = g(y, "D1", r"亡くなった (\d+)", int)
     d["蓄え"] = g(y, "D1", r"年の終わり (\d+) 日分", int); d["饉"] = g(y, "D1", r"ききん (\d+)", int)
-    d["寿命"] = g(y, "D1", r"d1 平均寿命 ([\d.]+)"); d["増"] = g(y, "D1", r"自然増加 (-?[\d.]+)%"); d["出生"] = g(y, "D1", r"合計特殊出生率 ([\d.]+)")
+    d["寿命"] = g(y, "D1", r"d1 平均寿命 ([\d.]+)"); d["余命"] = g(y, "D1", r"15 歳の平均余命 ([\d.]+)"); d["増"] = g(y, "D1", r"自然増加 (-?[\d.]+)%"); d["出生"] = g(y, "D1", r"合計特殊出生率 ([\d.]+)")
     d["畑"] = g(y, "D1", r"畑仕事 ([\d.]+)%"); d["非食"] = g(y, "D1", r"食べ物でない仕事 ([\d.]+)%"); d["水"] = g(y, "D1", r"水の道 (\d+) 人日", int)
     d["丸"] = len(re.findall(r"d\d ?[^ ]* ?[^ ]* ?○", Y[y].get("D1", ""))) if False else None
     s = Y[y].get("D1", ""); marks = re.findall(r"\b(d[1-5])[^○×]*?(○|×)", s)
@@ -108,3 +108,6 @@ small{{color:#5a675e}} .note{{font-size:13px;color:#5a675e}} .big{{font-size:28p
 </div></body></html>'''
 out = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else R/"app/village_sheet.html"
 out.write_text(page, encoding="utf-8"); print(out, len(page))
+if os.environ.get("ROWS_JSON"):
+    import json
+    json.dump({"years": yrs, "rows": {str(y): rows[y] for y in yrs}, "bard": bard, "bard_year": BARD_YEAR, "scores": {str(y): {k: v for k, v in S[y].items()} for y in yrs}}, open(os.environ["ROWS_JSON"], "w", encoding="utf-8"), ensure_ascii=False)
