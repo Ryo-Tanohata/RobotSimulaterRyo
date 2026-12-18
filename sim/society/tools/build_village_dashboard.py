@@ -13,7 +13,7 @@ if os.environ.get("SAMPLE"):  # サンプルの数字 (村の記録ではない�
     D = {"years": yrs, "rows": {"101": mk(1200, 900, 34.0, .25, 4.2, 66, 4.5, 0), "102": mk(1215, 870, 35.2, .30, 4.0, 68, 5.0, 1), "103": mk(1230, 840, 36.0, .12, 3.9, 69, 5.4, 2), "104": mk(1228, 760, 34.8, .05, 3.7, 67, 5.8, 3), "105": mk(1236, 690, 33.5, -.02, 3.6, 66, 6.2, 5)}, "bard": "(サンプル) 旅の語り手: 昔の話を、集まりで 1 つずつ語る人", "bard_year": 103}
     D["rows"]["105"]["d"]["d3"] = "×"; D["rows"]["105"]["丸"] = 4
 data = {"years": yrs, "rows": {str(y): D["rows"][str(y)] for y in yrs}, "bard": D["bard"], "bardYear": D["bard_year"]}
-HTML = r'''<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>村の評価ダッシュボード (試作)</title><style>
+HTML = r'''<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>村の評価ダッシュボード (P0 の実データ)</title><style>
 :root{--bg:#edf1ec;--sf:#fbfcfa;--fg:#1d2520;--mu:#5a675e;--ln:#cdd7ce;--ok:#2aa58b;--good:#8fcfb9;--warn:#f0a030;--bad:#d9534f;--none:#c3c9c4;--bl:#2f6f8f;--or:#b06a3b}
 body{font-family:system-ui,"Noto Sans JP",sans-serif;background:var(--bg);color:var(--fg);margin:0;padding:12px;line-height:1.6}
 .w{max-width:980px;margin:0 auto}.card{background:var(--sf);border:1px solid var(--ln);border-radius:12px;padding:16px;margin-bottom:14px}
@@ -31,7 +31,7 @@ h1{font-size:20px;margin:0 0 2px} h2{font-size:16px;margin:0 0 8px;border-left:5
 .spec{border:2px dashed #8aa;background:#f3f8f7;border-radius:10px;padding:10px 12px;margin:8px 0 12px;font-size:13px}.spec table{border-collapse:collapse;width:100%}.spec th{width:6.5em;text-align:left;vertical-align:top;color:#33564f;padding:3px 6px 3px 0}.spec td{padding:3px 0}.chip{display:inline-block;font-size:11px;border-radius:999px;padding:0 8px;margin-right:4px;color:#fff}.c-q{background:#2f6f8f}.c-m{background:#b06a3b}.c-s{background:#5a675e}
 .sample{background:#fff3cd;border:1px solid #e6c667;border-radius:8px;padding:6px 10px;font-size:13px;margin:8px 0}
 </style><body><div class="w">
-<div class="card"><h1>村の評価ダッシュボード (試作)</h1>
+<div class="card"><h1>村の評価ダッシュボード (P0 の実データ)</h1>
 <div class="mu">コピー村 P0 の記録をもとにした試作です。村は実在せず、AI がつくった「シミュレーションの村」です。順位は出しません。基準は、この 5 年の平均です。</div>
 <div class="sel" id="ysel"></div><!--SPEC:top-->
 <div class="kp" id="kp"></div></div>
