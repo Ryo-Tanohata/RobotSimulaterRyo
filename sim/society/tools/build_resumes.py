@@ -5,12 +5,25 @@ import json, sys, hashlib, html, collections, pathlib
 R = pathlib.Path(__file__).resolve().parent.parent
 D = json.load(open(R/"app/work_data.json"))
 P = {p["id"]: p for p in D["people"]}
-IDS = sys.argv[1:] or ["P002", "P1780", "P2360"]
+import os, base64, io
+# 3D モデルの顔写真: FACE_DIR/<モデル名>.png (モデルがある人だけ)。写真入りは app/resume_photo.html に出す (画像入りなのでリポジトリには入れない)
+FACE_DIR = os.environ.get("FACE_DIR"); MODEL = {"P002": "sena", "P003": "tahi", "P004": "wiro", "P006": "nagi", "P007": "sol"}
+IDS = sys.argv[1:] or (["P002", "P003", "P004"] if FACE_DIR else ["P002", "P1780", "P2360"])
 E = html.escape
 
 def h(s, n): return int(hashlib.sha256(f"{s}-{n}".encode()).hexdigest()[:8], 16)
 
+def photo(p):
+    f = pathlib.Path(FACE_DIR or ".") / f"{MODEL.get(p['id'], '-')}.png"
+    if not f.exists(): return None
+    from PIL import Image
+    b = io.BytesIO(); Image.open(f).convert("RGB").resize((144, 180)).save(b, "JPEG", quality=88)
+    return (f'<img src="data:image/jpeg;base64,{base64.b64encode(b.getvalue()).decode()}" width="144" height="180" '
+            f'alt="{E(p["name"])}の 3D モデルの顔" style="border-radius:6px">')
+
 def face(p):
+    ph = photo(p)
+    if ph: return ph
     s = p["id"]; last = p["years"][-1]["age"]
     skin = ["#f1c9a5", "#e6b88f", "#d9a577", "#c68e61"][h(s, 1) % 4]
     hair = "#d8d8d8" if last >= 65 else ["#2b211c", "#3b2a20", "#4a3526", "#1f1a1a"][h(s, 2) % 4]
@@ -49,7 +62,7 @@ def sheet(p):
     for y in ys:
         for a, v in y["acts"].items(): c[a] += v
     tot = sum(c.values()) or 1; mx = c.most_common(1)[0][1]
-    bars = "".join(f'<div class="b"><span>{E(a)}</span><i style="width:{v*100//mx}%"></i><em>{v} 日 ({v*100//tot}%)</em></div>' for a, v in c.most_common())
+    bars = "".join(f'<div class="b"><span>{E(a)}</span><i style="width:{v*45//mx}%"></i><em>{v} 日 ({v*100//tot}%)</em></div>' for a, v in c.most_common())
     cause = p["cause"] or ""; cause = "年をとって" if cause == "年" else cause
     state = p["status"] + (f"・{cause}" if cause and p["status"] != "生きている" else "")
     return f'''<section class="sheet" id="{p["id"]}">
@@ -73,8 +86,9 @@ table{{width:100%;border-collapse:collapse;font-size:13px}} th,td{{border:1px so
 .b{{display:flex;align-items:center;gap:8px;font-size:13px;margin:2px 0}} .b span{{width:9em;flex:none}} .b i{{height:10px;background:#5f8a6a;border-radius:5px;display:block}} .b em{{font-style:normal;color:#5a675e;white-space:nowrap}} .b i{{flex:none}}
 .tabs{{max-width:760px;margin:0 auto 12px;display:flex;gap:8px;flex-wrap:wrap}} .tabs a{{padding:4px 12px;border:1px solid #cdd7ce;border-radius:999px;background:#fbfcfa;color:inherit;text-decoration:none}}
 </style><body>
-<p class="note">これは、シミュレーションの中の「村の人」の履歴書です。実在の人ではありません。顔は写真ではなく、名前から自動で作った似顔絵です。仕事の日数は村の記録 (work_data.json、266 年まで) から集計しています。</p>
+<p class="note">これは、シミュレーションの中の「村の人」の履歴書です。実在の人ではありません。顔は、シミュレーションで作った 3D モデルの顔を撮ったものです (モデルがない人は、名前から作った似顔絵)。仕事の日数は村の記録 (work_data.json、266 年まで) から集計しています。</p>
 <nav class="tabs">{"".join(f'<a href="#{i}">{E(P[i]["name"])}</a>' for i in IDS)}</nav>
 {"".join(sheet(P[i]) for i in IDS)}</body></html>'''
-(R/"app/resume.html").write_text(page, encoding="utf-8")
-print("app/resume.html", len(page), "bytes")
+OUT = "app/resume_photo.html" if FACE_DIR else "app/resume.html"
+(R/OUT).write_text(page, encoding="utf-8")
+print(OUT, len(page), "bytes")
