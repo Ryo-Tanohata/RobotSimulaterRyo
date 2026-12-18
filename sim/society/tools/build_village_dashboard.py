@@ -71,7 +71,7 @@ function line(key,title,unit,d=0){const W=440,H=160,L=48,T=26;const vs=Y.map(y=>
  const bi=Y.indexOf(D.bardYear);if(bi>=0)o+=`<line x1="${X(bi)}" x2="${X(bi)}" y1="${T}" y2="${H-26}" stroke="#b06a3b" stroke-dasharray="4 3"/><text x="${X(bi)+3}" y="${H-30}" font-size="10" fill="#b06a3b">吟遊詩人が加わる</text>`;
  else if(D.bardYear<Y[0])o+=`<text x="${L}" y="${H-30}" font-size="10" fill="#b06a3b">← 吟遊詩人は ${D.bardYear} 年に加わった</text>`;
  o+=`<polyline fill="none" stroke="#2f6f8f" stroke-width="2" points="${vs.map((v,i)=>X(i)+','+V(v)).join(' ')}"/>`;
- Y.forEach((y,i)=>{if(R[y]['病']){o+=`<rect x="${X(i)-14}" y="${T}" width="28" height="${H-26-T}" fill="#d9534f" opacity=".10"/><text x="${X(i)}" y="${H-30}" font-size="10" text-anchor="middle" fill="#b03a36">病の年</text>`}});
+ Y.forEach((y,i)=>{if(R[y]['病']){o+=`<rect x="${X(i)-14}" y="${T}" width="28" height="${H-26-T}" fill="#d9534f" opacity=".10"/><text x="${X(i)}" y="${T+10}" font-size="10" text-anchor="middle" fill="#b03a36">病の年</text>`}});
  vs.forEach((v,i)=>{o+=`<circle cx="${X(i)}" cy="${V(v)}" r="${Y[i]==cur?5.5:3.5}" fill="${Y[i]==cur?'#1d2520':'#2f6f8f'}" stroke="#fbfcfa" stroke-width="2"/><text x="${X(i)}" y="${V(v)-8}" font-size="10" text-anchor="middle">${fmt(v,d)}</text><text x="${X(i)}" y="${H-8}" font-size="10" text-anchor="middle" fill="#5a675e">${Y[i]}</text>`});return o+'</svg>'}
 function lines(){document.getElementById('lines').innerHTML=[line('蓄え','蓄え (年の終わり)','日分'),line('人','人口','人'),line('寿命','平均寿命','歳',1),line('出生','合計特殊出生率','',2),line('読','読める大人','%',1),line('畑','畑仕事の割合','%',1)].join('')}
 const AX=[['人','人口',0],['蓄え','蓄え',0],['寿命','平均寿命',1],['出生','出生率',2],['増','自然増加',2],['読','読める大人',1]];
