@@ -106,13 +106,26 @@ def config(name, day, R, A, memo):
     if age < 15:
         tan = mix(tan, "#c4977a", 0.35)
     P["skin"] = {"tan": tan, "sss": 0.15, "rough": 0.5, "blush": "#c0605a", "blush_alpha": 0.18 if sex == "女" else 0.08}
+    if age >= 32:  # 老けた顔 (2026-12-19): しわの線 (ひたい・目じり・目の下・ほうれい線) の濃さが年れいで増える。肌は少しくすむ
+        k = max(0.0, min(1.0, (age - 32) / 33))
+        lc = mix(tan, "#4a2c1e", 0.55)
+        L = [{"a": (0.015, 0.019), "b": (0.023, -0.001), "color": lc, "alpha": round(0.2 + 0.45 * k, 2), "width": 1.6 + 0.8 * k},
+             {"a": (0.049, 0.040), "b": (0.058, 0.043), "color": lc, "alpha": round(0.16 + 0.34 * k, 2), "width": 1.3, "n": 16},
+             {"a": (0.049, 0.036), "b": (0.058, 0.034), "color": lc, "alpha": round(0.14 + 0.3 * k, 2), "width": 1.3, "n": 16},
+             {"a": (0.026, 0.027), "b": (0.043, 0.025), "color": lc, "alpha": round(0.12 + 0.34 * k, 2), "width": 1.8, "bow": -0.002, "n": 16}]
+        if age >= 40:
+            L += [{"a": (0.0, 0.074), "b": (0.034, 0.074), "color": lc, "alpha": round(0.10 + 0.25 * k, 2), "width": 1.2, "bow": 0.002, "fade": 1.6},
+                  {"a": (0.0, 0.082), "b": (0.030, 0.082), "color": lc, "alpha": round(0.08 + 0.2 * k, 2), "width": 1.2, "bow": 0.002, "fade": 1.6}]
+        P["skin"]["face_lines"] = L
+        P["skin"]["blush_alpha"] = round(P["skin"]["blush_alpha"] * (1 - 0.4 * k), 3)
+        P["skin"]["tan"] = mix(P["skin"]["tan"], "#9a7860", 0.18 * k)
     if sex == "男":
         P["skin"]["fill_dark"] = 0.6
     H = copy.deepcopy(base["hair"])
     H["style"] = g["hair"][1]
     dark, light = g["hc"]
-    if age >= 55:  # 白髪まじり
-        u = min(0.85, (age - 55) / 20 + 0.3)
+    if age >= 40:  # 2026-12-19 (本人「年れいに合わせて老けた顔に」): 白髪まじりは 38 歳から少しずつ。55 歳からは多め
+        u = min(0.85, max(0.0, (age - 40) / 40) + (0.2 if age >= 55 else 0.0))
         dark, light = mix(dark, "#5a5652", u), mix(light, "#b8b2aa", u)
     H["dark"], H["light"] = dark, light
     P["hair"] = H

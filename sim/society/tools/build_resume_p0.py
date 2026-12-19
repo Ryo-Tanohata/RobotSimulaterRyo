@@ -68,7 +68,7 @@ table{{width:100%;border-collapse:collapse;font-size:13px;margin:6px 0}}th,td{{b
 .note{{font-size:12px;color:#5a675e}} .flow{{display:flex;gap:6px;align-items:stretch;flex-wrap:wrap;margin:8px 0}} .flow div{{flex:1;min-width:150px;border:2px solid #5f8a6a;border-radius:10px;padding:8px;font-size:13px;background:#f3f8f4}} .flow span{{align-self:center;font-size:12px;color:#5a675e}}
 nav a{{margin-right:8px}}
 </style><body><div class="w"><h1>P0 の個人の履歴書と、村の評価シート・ダッシュボードのつながり</h1>
-<p class="note">コピー村 P0 の記録 ({y0}〜{y1} 年) から作りました。村は実在せず、AI がつくった「シミュレーションの村」です。仕事の日数は、出来事 1 件 = 1 日として数えた近似です。村全体の数字と少しずれることがあります。顔は、村の記録から自動で決めた 3D モデル (VRoid の素体をもとにした作り物) を、顔の寄りで撮ったものです。年れいによる老けは、まだ顔に入っていません。</p>
+<p class="note">コピー村 P0 の記録 ({y0}〜{y1} 年) から作りました。村は実在せず、AI がつくった「シミュレーションの村」です。仕事の日数は、出来事 1 件 = 1 日として数えた近似です。村全体の数字と少しずれることがあります。顔は、村の記録から自動で決めた 3D モデル (VRoid の素体をもとにした作り物) を、顔の寄りで撮ったものです。年れいに合わせて、白髪まじり・しわ・肌のくすみを足しています (47〜52 歳なので、ほどほどです)。</p>
 <nav>{" ".join(f'<a href="#{E(n)}">{E(n)}</a>' for n in names)} <a href="#rel">つながり</a></nav>
 {rel.replace("<section class=\"sheet\">", "<section class=\"sheet\" id=\"rel\">",1)}
 {"".join(sheet(n) for n in names)}
