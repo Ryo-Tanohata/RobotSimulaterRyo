@@ -14,6 +14,16 @@ import json as _j
 _rf = os.environ.get("ROWS_JSON", "/tmp/rows_real.json")  # 村の人口 (build_village_sheet.py が書く)。なければ「—」
 _pop = {int(k): v["人"] for k, v in _j.load(open(_rf, encoding="utf-8"))["rows"].items()} if os.path.exists(_rf) else {}
 COL = {"畑仕事": "#5f8a6a", "水の道を掘る": "#2f6f8f", "水の作業場で働く": "#6a7fb0", "土器": "#b06a3b", "木から取る": "#9aa34a", "道具": "#8a6a4a", "燃える石を掘る": "#555", "住まい": "#c9a14a", "字を教える": "#a45a8a", "知らせを書く": "#7a5aa4", "頼み書き": "#5aa49a", "字を習う": "#c06060"}
+import base64, io
+FACE_DIR = pathlib.Path(os.environ.get("FACE_DIR", R/"refs_local/face_P0"))  # 3D モデルの顔 (<名前>.png)。なければ顔写真なし
+def photo(n):
+    f = FACE_DIR / f"{n}.png"
+    if not f.exists(): return ""
+    from PIL import Image
+    im = Image.open(f).convert("RGB"); w, h = im.size
+    im = im.crop((int(w * .08), int(h * .02), int(w * .92), int(h * .86))).resize((168, 176))
+    b = io.BytesIO(); im.save(b, "JPEG", quality=88)
+    return f'<img src="data:image/jpeg;base64,{base64.b64encode(b.getvalue()).decode()}" width="168" height="176" alt="{E(n)}の 3D モデルの顔" style="border-radius:6px;flex:none">'
 def days(n, y): return {j: v for j, v in Y[y].get(n, {}).items() if j != "話す"}
 def total_village(y): return sum(v for j, v in tot[y].items() if j != "話す")
 def sheet(n):
@@ -32,10 +42,9 @@ def sheet(n):
         cmp_ += f"<tr><td>{y}年</td><td>{s} 日</td><td>{(str(round(total_village(y)/_pop[y], 1)) + ' 日 (村の働いた日 ÷ 人口)') if y in _pop else '—'}</td><td>{E(share)}</td></tr>"
     role = "旅の語り手 (作る側が入れた人)" if n == bard.get("name") else "村の人"
     where = f"{born} 年に生まれた" if p.get("origin") == "生まれた" else f"{p.get('origin') or ''} (来た年 {born} 年ごろ)"
-    return f'''<section class="sheet" id="{E(n)}"><h2>履歴書・職務経歴書 — {E(n)}</h2>
-<table class="k"><tr><th>氏名</th><td>{E(n)}</td><th>性別</th><td>{E(p["sex"])}</td></tr>
+    return f'''<section class="sheet" id="{E(n)}"><h2>履歴書・職務経歴書 — {E(n)}</h2><div style="display:flex;gap:14px;align-items:flex-start;margin-top:8px">{photo(n)}<table class="k" style="flex:1;margin:0"><tr><th>氏名</th><td>{E(n)}</td><th>性別</th><td>{E(p["sex"])}</td></tr>
 <tr><th>年れい</th><td>{p["age"]} 歳 ({"生きている" if alive else "亡くなった"})</td><th>出身</th><td>{E(where)}</td></tr>
-<tr><th>家</th><td>{E(p.get("household") or "—")}</td><th>役目</th><td>{role}</td></tr></table>
+<tr><th>家</th><td>{E(p.get("household") or "—")}</td><th>役目</th><td>{role}</td></tr></table></div>
 <h3>職務経歴 (年ごとの仕事の日数)</h3><table><tr><th>年</th><th>年れい</th><th>おもな仕事</th><th>1 年 (120 日) の内わけ</th><th>働いた日</th><th>集まり・語り</th></tr>{rows}</table>
 <h3>村全体との関わり (評価シートの「活動指標」「コスト」の元)</h3><table><tr><th>年</th><th>この人が働いた日</th><th>村人 1 人あたりの平均 (参考)</th><th>村全体のその仕事に占める割合</th></tr>{cmp_}</table></section>'''
 rel = '''<section class="sheet"><h2>個人の履歴書と、村の評価シート・ダッシュボードのつながり</h2>
@@ -59,7 +68,7 @@ table{{width:100%;border-collapse:collapse;font-size:13px;margin:6px 0}}th,td{{b
 .note{{font-size:12px;color:#5a675e}} .flow{{display:flex;gap:6px;align-items:stretch;flex-wrap:wrap;margin:8px 0}} .flow div{{flex:1;min-width:150px;border:2px solid #5f8a6a;border-radius:10px;padding:8px;font-size:13px;background:#f3f8f4}} .flow span{{align-self:center;font-size:12px;color:#5a675e}}
 nav a{{margin-right:8px}}
 </style><body><div class="w"><h1>P0 の個人の履歴書と、村の評価シート・ダッシュボードのつながり</h1>
-<p class="note">コピー村 P0 の記録 ({y0}〜{y1} 年) から作りました。村は実在せず、AI がつくった「シミュレーションの村」です。仕事の日数は、出来事 1 件 = 1 日として数えた近似です。村全体の数字と少しずれることがあります。顔は、3D モデルがある人 (最初の数人) だけに付くので、ここには付けていません。</p>
+<p class="note">コピー村 P0 の記録 ({y0}〜{y1} 年) から作りました。村は実在せず、AI がつくった「シミュレーションの村」です。仕事の日数は、出来事 1 件 = 1 日として数えた近似です。村全体の数字と少しずれることがあります。顔は、村の記録から自動で決めた 3D モデル (VRoid の素体をもとにした作り物) を、顔の寄りで撮ったものです。年れいによる老けは、まだ顔に入っていません。</p>
 <nav>{" ".join(f'<a href="#{E(n)}">{E(n)}</a>' for n in names)} <a href="#rel">つながり</a></nav>
 {rel.replace("<section class=\"sheet\">", "<section class=\"sheet\" id=\"rel\">",1)}
 {"".join(sheet(n) for n in names)}
